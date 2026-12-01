@@ -1,0 +1,23 @@
+# Local CV / project writeups (client names)
+Vijay_Bheda_CV.md
+Vijay_Bheda_Projects.md
+
+# Bedimcode tutorial clone (not part of this portfolio)
+responsive-digital-resume-portfolio/
+
+# NDA mapping (real product names) — keep local only
+app/src/data/projects.nda.local.ts
+
+# Dependencies & build output
+app/node_modules/
+app/dist/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Env
+.env
+.env.*

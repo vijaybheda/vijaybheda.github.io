@@ -1,0 +1,39 @@
+# Vijay Bheda
+
+**Senior Software Engineer** — Flutter & native mobile · Gandhinagar, Gujarat, India
+
+[![Portfolio](https://img.shields.io/badge/portfolio-vijaybheda.github.io-0d0d0d?style=flat&labelColor=c5ff00&color=0d0d0d)](https://vijaybheda.github.io/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-vijaybheda-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/vijaybheda)
+[![Email](https://img.shields.io/badge/email-bhedavijay489%40gmail.com-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:bhedavijay489@gmail.com)
+
+I build production Flutter and native mobile apps — **7+ years**, **35+ shipped applications**, and work that reaches **100k+ daily users**. I’m strongest where the product touches real hardware: **BLE, NFC, thermal printers, and industrial scanners** via MethodChannel / EventChannel bridges when no vendor SDK exists.
+
+## Highlights
+
+- Led **4 Flutter developers** at BOSC Techlabs; multi-flavour **CI/CD** and **~30% faster load** on a 100k+ DAU product  
+- **$87M+** raised across fundraising campaigns; **50k+** daily users on a cross-platform sales platform  
+- **36,000+** company supply-chain compliance network; **40%** better payload transfer via custom compression  
+- **99.5%** real-time socket uptime on multi-brand automotive dispatch from one codebase  
+
+## Experience
+
+**Senior Software Engineer** at [Impero IT Services](https://imperoit.com/) (Aug 2025 – Nov 2026) · Previously **Senior Software Engineer** at [BOSC Techlabs](https://bosctechlabs.com/) (Mar 2022 – Jul 2025)
+
+## Explore
+
+- **Live site:** https://vijaybheda.github.io/  
+- **GitHub:** https://github.com/vijaybheda  
+- **Stack:** Flutter, Dart, BLoC/VGV, Kotlin, Swift, Firebase, SQLite, BLE/NFC, Fastlane, Shorebird  
+
+Client work on the site is described by **sector and outcomes** only (NDA). To collaborate: **bhedavijay489@gmail.com** · **+91 75672 73674**
+
+## Repo layout
+
+| Path | Purpose |
+|------|---------|
+| [`app/`](app/) | Vite + React portfolio (source for GitHub Pages) |
+| [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) | Build & deploy to GitHub Pages |
+
+```bash
+cd app && npm install && npm run dev
+```
