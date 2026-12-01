@@ -339,7 +339,7 @@ function MoreProjectCard({ item, isDark }: { item: Project; isDark: boolean }) {
                 key={src}
                 src={src}
                 alt=""
-                className="h-14 w-8 rounded-md object-cover object-top"
+                className="h-14 w-8 rounded-[5px] object-cover object-top"
               />
             ))}
           </span>
