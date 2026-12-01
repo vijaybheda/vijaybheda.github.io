@@ -37,11 +37,11 @@ export function Story() {
 
   return (
     <section id="story" className={`relative overflow-hidden border-t px-6 py-24 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
-      <MarqueeBand className="absolute left-0 top-16 w-full opacity-25" speed={36}>
-        <span className="mx-2">{TICKER_A}</span>
+      <MarqueeBand className="pointer-events-none absolute left-0 top-[12%] w-full opacity-[0.12]" speed={48} size="xl">
+        <span className="mx-6">{TICKER_A}</span>
       </MarqueeBand>
-      <MarqueeBand className="absolute left-0 top-24 w-full opacity-20" speed={44}>
-        <span className="mx-2">{TICKER_B}</span>
+      <MarqueeBand className="pointer-events-none absolute left-0 top-[42%] w-full opacity-[0.1]" speed={56} size="xl">
+        <span className="mx-6">{TICKER_B}</span>
       </MarqueeBand>
 
       <div className="relative z-10">

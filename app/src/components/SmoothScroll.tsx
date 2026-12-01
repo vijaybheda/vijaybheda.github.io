@@ -2,7 +2,6 @@ import Lenis from 'lenis'
 import { useEffect, useState, type ReactNode } from 'react'
 import { LenisProvider } from '../lib/lenis'
 import { sound } from '../lib/sound'
-import { ScrollProgressRail } from './ScrollProgressRail'
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const [scroll, setScroll] = useState(0)
@@ -80,7 +79,6 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   return (
     <LenisProvider lenis={lenis} scroll={scroll}>
       {children}
-      <ScrollProgressRail />
     </LenisProvider>
   )
 }
