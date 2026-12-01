@@ -90,6 +90,9 @@ export function About() {
             Architecture) and equally at home writing MethodChannel / EventChannel bridges in Kotlin and Swift —
             including BLE, NFC, thermal printers and industrial PDA scanners.
           </p>
+          <p className={`mt-4 max-w-2xl text-sm leading-relaxed ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+            Fun fact: my agreeable friends are animals and birds. 🕊️🐈
+          </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Magnetic
               as="a"
