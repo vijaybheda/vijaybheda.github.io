@@ -84,8 +84,8 @@ export function Projects() {
   return (
     <section id="projects" className={`border-t ${isDark ? 'border-white/10' : 'border-black/10'}`}>
       <motion.div ref={runwayRef} style={{ height: `${RUNWAY_VH * 100}svh` }} className="relative">
-        <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-6 pt-24 pb-10 sm:px-10">
-          <MarqueeBand className="pointer-events-none absolute left-0 right-0 top-20 opacity-30" speed={40}>
+        <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-5 pt-20 pb-6 sm:px-10 sm:pt-24 sm:pb-10">
+          <MarqueeBand className="pointer-events-none absolute left-0 right-0 top-16 opacity-20 sm:top-20 sm:opacity-30" speed={40}>
             <span className="mx-4">FLUTTER · BLE · NFC · METHODCHANNEL · CI/CD · SOCKETS · </span>
           </MarqueeBand>
 
@@ -94,21 +94,21 @@ export function Projects() {
             style={{ scaleX: scrollYProgress }}
           />
 
-          <div className="relative z-10 flex shrink-0 flex-wrap items-end justify-between gap-4">
-            <div>
+          <div className="relative z-10 flex shrink-0 flex-wrap items-end justify-between gap-2">
+            <div className="min-w-0 flex-1">
               <SectionKicker>Selected builds · 35+ shipped apps</SectionKicker>
-              <SectionTitle className="mt-4 text-4xl sm:text-5xl">Featured work.</SectionTitle>
-              <p className={`text-body mt-3 max-w-xl ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+              <SectionTitle className="mt-2 text-3xl sm:mt-4 sm:text-5xl">Featured work.</SectionTitle>
+              <p className={`text-body mt-2 hidden max-w-xl sm:mt-3 md:block ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
                 Featured builds with real app screenshots — including FocusTide, my own product on Indus Appstore.
               </p>
-              <ProjectsPrivacyNote isDark={isDark} className="mt-3 max-w-xl" />
+              <ProjectsPrivacyNote isDark={isDark} className="mt-2 hidden max-w-xl md:block" />
             </div>
-            <p className="font-mono text-[11px] tracking-widest opacity-60">
+            <p className="shrink-0 font-mono text-[11px] tracking-widest opacity-60">
               {String(displayIndex + 1).padStart(2, '0')} / {String(FEATURED_COUNT).padStart(2, '0')} · SCROLL
             </p>
           </div>
 
-          <div className="relative z-10 mt-8 min-h-0 flex-1">
+          <div className="relative z-10 mt-4 min-h-0 flex-1 overflow-y-auto overscroll-contain sm:mt-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={displayProject.id}
@@ -116,30 +116,24 @@ export function Projects() {
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
                 transition={{ duration: 0.45, ease: easeOut }}
-                className={`grid h-full gap-8 lg:items-center ${
+                className={`grid gap-4 sm:gap-8 lg:h-full lg:items-center ${
                   hasImages ? 'lg:grid-cols-[1.1fr_1fr]' : 'lg:grid-cols-1'
                 }`}
               >
-                {hasImages && (
-                  <ScreenshotCarousel
-                    images={displayImages}
-                    alt={displayProject.heading}
-                    caption={displayProject.imageCaption}
-                    isDark={isDark}
-                  />
-                )}
-
+                {/* Details first on mobile so copy is never buried under phones */}
                 <motion.div
                   initial={false}
-                  className={`rounded-2xl border p-6 sm:p-8 ${isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/10 bg-white/80'}`}
+                  className={`order-1 rounded-2xl border p-4 sm:p-6 lg:order-2 lg:p-8 ${
+                    isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/10 bg-white/80'
+                  }`}
                 >
                   <p className="text-kicker !text-[10px] !normal-case">{displayProject.kicker}</p>
-                  <h3 className="text-card-title mt-3 text-3xl">{displayProject.heading}</h3>
-                  <p className={`text-body mt-4 ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
+                  <h3 className="text-card-title mt-2 text-2xl sm:mt-3 sm:text-3xl">{displayProject.heading}</h3>
+                  <p className={`text-body mt-3 text-sm sm:mt-4 sm:text-base ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
                     {displayProject.body}
                   </p>
                   {displayProject.engineering && displayProject.engineering.length > 0 && (
-                    <ul className="mt-5 space-y-2 border-l-2 border-[#B5FF66]/60 pl-4">
+                    <ul className="mt-4 hidden space-y-2 border-l-2 border-[#B5FF66]/60 pl-4 sm:mt-5 sm:block">
                       {displayProject.engineering.map((line) => (
                         <li key={line} className={`text-body text-sm ${isDark ? 'text-neutral-300' : 'text-neutral-600'}`}>
                           {line}
@@ -147,7 +141,7 @@ export function Projects() {
                       ))}
                     </ul>
                   )}
-                  <ul className="mt-6 flex flex-wrap gap-2">
+                  <ul className="mt-4 flex flex-wrap gap-2 sm:mt-6">
                     {displayProject.tech.map((t) => (
                       <li
                         key={t}
@@ -164,21 +158,32 @@ export function Projects() {
                       rel="noopener noreferrer"
                       onMouseEnter={() => sound.playHover()}
                       onClick={() => sound.playClick()}
-                      className={`mt-6 inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wide underline decoration-[#B5FF66] underline-offset-4 ${
+                      className={`mt-4 inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wide underline decoration-[#B5FF66] underline-offset-4 sm:mt-6 ${
                         isDark ? 'text-[#B5FF66]' : 'text-emerald-700'
                       }`}
                     >
                       {displayProject.linkLabel ?? 'VIEW PRODUCT'} ↗
                     </a>
                   ) : (
-                    <ProjectsPrivacyNote isDark={isDark} className="mt-6" compact />
+                    <ProjectsPrivacyNote isDark={isDark} className="mt-4 sm:mt-6" compact />
                   )}
                 </motion.div>
+
+                {hasImages && (
+                  <div className="order-2 lg:order-1">
+                    <ScreenshotCarousel
+                      images={displayImages}
+                      alt={displayProject.heading}
+                      caption={displayProject.imageCaption}
+                      isDark={isDark}
+                    />
+                  </div>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
 
-          <div className="relative z-10 mt-6 shrink-0">
+          <div className="relative z-10 mt-3 shrink-0 sm:mt-6">
             <ScrollIndicator
               count={FEATURED_COUNT}
               active={displayIndex}

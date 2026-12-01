@@ -8,6 +8,8 @@ type Props = {
   alt: string
   caption?: string
   isDark?: boolean
+  /** Force single-phone layout (used on small sticky viewports). */
+  compact?: boolean
 }
 
 const SWIPE_THRESHOLD = 50
@@ -35,9 +37,10 @@ function PhoneShot({
   )
 }
 
-export function ScreenshotCarousel({ images, alt, caption, isDark = false }: Props) {
+export function ScreenshotCarousel({ images, alt, caption, isDark = false, compact = false }: Props) {
   const reduced = useReducedMotion() ?? false
   const [index, setIndex] = useState(0)
+  const [wide, setWide] = useState(false)
   const x = useMotionValue(0)
   const xSpring = useSpring(x, { stiffness: 280, damping: 28 })
 
@@ -45,6 +48,14 @@ export function ScreenshotCarousel({ images, alt, caption, isDark = false }: Pro
     setIndex(0)
     x.set(0)
   }, [images, x])
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const sync = () => setWide(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
   if (images.length === 0) return null
 
@@ -62,14 +73,16 @@ export function ScreenshotCarousel({ images, alt, caption, isDark = false }: Pro
     else x.set(0)
   }
 
+  const fan = !compact && wide && images.length >= 2 && !reduced
   const prevSrc = index > 0 ? images[index - 1] : null
   const nextSrc = index < images.length - 1 ? images[index + 1] : null
-  const showSides = images.length >= 2 && !reduced
   const tilt = reduced ? 0 : SIDE_ROTATE
 
-  // Width scales with how many phones we can show
-  const stageMax =
-    images.length >= 3 ? 'max-w-[480px]' : images.length === 2 ? 'max-w-[340px]' : 'max-w-[220px]'
+  const stageMax = fan
+    ? images.length >= 3
+      ? 'max-w-[480px]'
+      : 'max-w-[340px]'
+    : 'max-w-[160px] sm:max-w-[200px] lg:max-w-[220px]'
 
   return (
     <figure className={`mx-auto w-full ${stageMax}`}>
@@ -84,10 +97,11 @@ export function ScreenshotCarousel({ images, alt, caption, isDark = false }: Pro
           dragElastic={0.2}
           onDragEnd={onDragEnd}
           style={{ x: reduced ? 0 : xSpring }}
-          className="relative flex min-h-[280px] items-center justify-center py-2 sm:min-h-[360px]"
+          className={`relative flex items-center justify-center py-1 ${
+            fan ? 'min-h-[280px] sm:min-h-[360px]' : 'max-h-[38vh] lg:max-h-none'
+          }`}
         >
-          {/* Left (prev) */}
-          {showSides && prevSrc && (
+          {fan && prevSrc && (
             <motion.div
               key={`left-${prevSrc}`}
               initial={{ opacity: 0, x: -12 }}
@@ -101,22 +115,21 @@ export function ScreenshotCarousel({ images, alt, caption, isDark = false }: Pro
             </motion.div>
           )}
 
-          {/* Center (active) */}
           <motion.div
             key={`center-${images[index]}`}
             initial={{ opacity: 0.6, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.28 }}
-            className={`relative z-10 ${images.length >= 2 ? 'w-[46%]' : 'w-full max-w-[220px]'}`}
+            className={`relative z-10 ${fan ? 'w-[46%]' : 'w-full'} ${fan ? '' : 'max-h-[38vh] lg:max-h-none'}`}
           >
             <PhoneShot
               src={images[index]}
               alt={`${alt} — ${index + 1} of ${images.length}`}
+              className={fan ? '' : 'max-h-[38vh] w-auto mx-auto lg:max-h-none'}
             />
           </motion.div>
 
-          {/* Right (next) — for exactly 2 images when index is 0, next is the other */}
-          {showSides && nextSrc && (
+          {fan && nextSrc && (
             <motion.div
               key={`right-${nextSrc}`}
               initial={{ opacity: 0, x: 12 }}
@@ -129,23 +142,17 @@ export function ScreenshotCarousel({ images, alt, caption, isDark = false }: Pro
               <PhoneShot src={nextSrc} alt="" className="opacity-90" />
             </motion.div>
           )}
-
-          {/* 2-image case when on last: show prev on left only (handled). When on first: next on right. */}
-          {/* Flat neighbors for reduced motion when 2+ */}
-          {reduced && images.length >= 2 && (
-            <span className="sr-only">
-              Screenshot {index + 1} of {images.length}
-            </span>
-          )}
         </motion.div>
       </div>
       {images.length > 1 && (
-        <div aria-label="Screenshot navigation" className="mt-3 flex flex-col items-center gap-2">
+        <div aria-label="Screenshot navigation" className="mt-2 flex flex-col items-center gap-1.5 lg:mt-3 lg:gap-2">
           <ScrollIndicator count={images.length} active={index} onSelect={go} size="sm" isDark={isDark} />
         </div>
       )}
       {caption && (
-        <figcaption className="mt-2 text-center font-mono text-[10px] tracking-widest opacity-60">{caption}</figcaption>
+        <figcaption className="mt-1.5 text-center font-mono text-[10px] tracking-widest opacity-60 lg:mt-2">
+          {caption}
+        </figcaption>
       )}
     </figure>
   )
