@@ -7,7 +7,7 @@ export function projectImages(project: Project): string[] {
   return []
 }
 
-export const FEATURED_COUNT = 12
+export const FEATURED_COUNT = 13
 
 export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured === true).slice(0, FEATURED_COUNT)
 

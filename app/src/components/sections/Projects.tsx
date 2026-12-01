@@ -98,7 +98,7 @@ export function Projects() {
               <SectionKicker>Selected builds · 35+ shipped apps</SectionKicker>
               <SectionTitle className="mt-4 text-4xl sm:text-5xl">Featured work.</SectionTitle>
               <p className={`text-body mt-3 max-w-xl ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
-                Scroll to move through twelve builds.
+                Scroll to move through featured builds — including FocusTide, my own product on Indus Appstore.
               </p>
               <ProjectsPrivacyNote isDark={isDark} className="mt-3 max-w-xl" />
             </div>
@@ -154,7 +154,22 @@ export function Projects() {
                       </li>
                     ))}
                   </ul>
-                  <ProjectsPrivacyNote isDark={isDark} className="mt-6" compact />
+                  {displayProject.href ? (
+                    <a
+                      href={displayProject.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => sound.playHover()}
+                      onClick={() => sound.playClick()}
+                      className={`mt-6 inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wide underline decoration-[#B5FF66] underline-offset-4 ${
+                        isDark ? 'text-[#B5FF66]' : 'text-emerald-700'
+                      }`}
+                    >
+                      {displayProject.linkLabel ?? 'VIEW PRODUCT'} ↗
+                    </a>
+                  ) : (
+                    <ProjectsPrivacyNote isDark={isDark} className="mt-6" compact />
+                  )}
                 </motion.div>
               </motion.div>
             </AnimatePresence>

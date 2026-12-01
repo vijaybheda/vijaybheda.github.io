@@ -10,9 +10,39 @@ export type Project = {
   images?: string[]
   imageCaption?: string
   featured?: boolean
+  /** Public product / store link (own apps only — never NDA client URLs). */
+  href?: string
+  linkLabel?: string
 }
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'focustide',
+    title: 'FocusTide — Pomodoro focus timer',
+    kicker: '00 / PRODUCTIVITY · OWN PRODUCT · INDUS APPSTORE',
+    heading: 'FocusTide',
+    body: 'A calm Pomodoro timer with a rising water-level tide and stage-colored focus, short break, and long break. Local-first settings and a 90-day focus history — no account, no ads. Live on Indus Appstore / PhonePe Appstore.',
+    tech: ['Flutter', 'BLoC / Cubit', 'GetStorage', 'Local notifications', 'Firebase Remote Config', 'In-app review'],
+    engineering: [
+      'Feature-first Flutter with BLoC + Cubit',
+      'Custom water-level / stage-color timer UI',
+      'Local-first stats, streaks, and reminders',
+      'Store engagement: review prompts & flexible updates',
+      'Shipped on Indus Appstore',
+    ],
+    featured: true,
+    href: 'https://indusapp.store/ciult3zh',
+    linkLabel: 'VIEW ON INDUS APPSTORE',
+    images: [
+      '/projects/focustide/01_focus_tide.png',
+      '/projects/focustide/02_short_break.png',
+      '/projects/focustide/03_long_break.png',
+      '/projects/focustide/04_preferences.png',
+      '/projects/focustide/05_statistics.png',
+      '/projects/focustide/06_menu.png',
+    ],
+    imageCaption: 'Focus · breaks · stats · preferences',
+  },
   {
     id: 'news',
     title: 'Market & financial news platform',
