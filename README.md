@@ -2,7 +2,7 @@
 
 **Senior Software Engineer** — Flutter & native mobile · Gandhinagar, Gujarat, India
 
-[![Portfolio](https://img.shields.io/badge/portfolio-vijaybheda.github.io-0d0d0d?style=flat&labelColor=B5FF66&color=0d0d0d)](https://vijaybheda.github.io/)
+[![Portfolio](https://img.shields.io/badge/portfolio-vijaybheda.is--a.dev-0d0d0d?style=flat&labelColor=B5FF66&color=0d0d0d)](https://vijaybheda.is-a.dev/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-vijaybheda-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/vijaybheda)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-%40vijay__bheda-25D366?style=flat&logo=whatsapp&logoColor=white)](https://wa.me/vijay_bheda)
 [![Calendly](https://img.shields.io/badge/Calendly-Book%20a%20call-006BFF?style=flat&logo=calendly&logoColor=white)](https://calendly.com/vijaybheda)
@@ -23,7 +23,7 @@ I build production Flutter and native mobile apps — **7+ years**, **35+ shippe
 
 ## Explore
 
-- **Live site:** https://vijaybheda.github.io/  
+- **Live site:** https://vijaybheda.is-a.dev/ (also https://vijaybheda.github.io/)
 - **GitHub:** https://github.com/vijaybheda  
 - **Stack:** Flutter, Dart, FlutterFlow, BLoC/VGV, Kotlin, Swift, Firebase, SQLite, BLE/NFC, RevenueCat, Qonversion, Fastlane, Shorebird  
 

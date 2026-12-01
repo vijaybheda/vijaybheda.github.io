@@ -1,6 +1,6 @@
 # Vijay Bheda — portfolio (Vite)
 
-Source for https://vijaybheda.github.io/
+Source for https://vijaybheda.is-a.dev/ (GitHub Pages: `vijaybheda.github.io`)
 
 ## Develop
 

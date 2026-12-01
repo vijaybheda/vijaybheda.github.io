@@ -35,4 +35,5 @@ cd app && npm run check:nda && npm run build
 | **Impero dates** | Aug 2025 – Nov 2026 on site & README |
 | **More projects** | Add rows to `projects.public.ts` (generic titles only) |
 
-Site: **https://vijaybheda.github.io/** after first successful Actions run.
+Site: **https://vijaybheda.is-a.dev/** (custom domain) · also **https://vijaybheda.github.io/**  
+is-a.dev DNS is already registered (`domains/vijaybheda.json` → CNAME `vijaybheda.github.io`). Keep `app/public/CNAME` as `vijaybheda.is-a.dev` and Enforce HTTPS in Pages settings after the cert provisions.
