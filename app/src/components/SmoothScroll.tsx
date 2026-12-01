@@ -29,9 +29,9 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
     let lastScroll = 0
     let distanceAccum = 0
-    const DISTANCE_THRESHOLD = 78
+    const DISTANCE_THRESHOLD = 64
     let lastTickAt = 0
-    const TICK_COOLDOWN_MS = 60
+    const TICK_COOLDOWN_MS = 72
 
     const onScroll = (event: { scroll: number; direction?: number }) => {
       setScroll(event.scroll)

@@ -97,28 +97,27 @@ class SoundEngine {
     return this.enabled
   }
 
+  /** Soft version of the UI click — used for scroll ticks (quieter than buttons). */
   private synthesizeScrollTick(ctx: AudioContext, direction = 1) {
     try {
       const now = ctx.currentTime
       this.tickCount = (this.tickCount + 1) % 1000
-      const jitter = (this.tickCount % 7 - 3) * 35
-      const freq = (direction >= 0 ? 2200 : 1900) + jitter
       const osc = ctx.createOscillator()
       const gain = ctx.createGain()
-      const filter = ctx.createBiquadFilter()
-      filter.type = 'bandpass'
-      filter.frequency.setValueAtTime(freq, now)
-      filter.Q.setValueAtTime(4.2, now)
-      osc.type = 'triangle'
-      osc.frequency.setValueAtTime(freq, now)
-      osc.frequency.exponentialRampToValueAtTime(freq * 0.4, now + 0.012)
-      gain.gain.setValueAtTime(0.034, now)
-      gain.gain.exponentialRampToValueAtTime(1e-4, now + 0.012)
-      osc.connect(filter)
-      filter.connect(gain)
+      // Slight pitch shift by scroll direction so up/down still feel distinct
+      const base = direction >= 0 ? 720 : 640
+      osc.type = 'sine'
+      osc.frequency.setValueAtTime(base, now)
+      osc.frequency.exponentialRampToValueAtTime(base * 1.85, now + 0.02)
+      osc.frequency.exponentialRampToValueAtTime(base * 1.15, now + 0.055)
+      // ~35% of button click peak so scrolling stays audible without shouting
+      gain.gain.setValueAtTime(0.001, now)
+      gain.gain.linearRampToValueAtTime(0.02, now + 0.006)
+      gain.gain.exponentialRampToValueAtTime(1e-4, now + 0.055)
+      osc.connect(gain)
       gain.connect(ctx.destination)
       osc.start(now)
-      osc.stop(now + 0.012)
+      osc.stop(now + 0.055)
     } catch {
       /* ignore */
     }

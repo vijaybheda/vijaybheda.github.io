@@ -43,7 +43,12 @@ export function Projects() {
 
   useEffect(() => {
     if (reduced) return
-    return scrollIndex.on('change', (v) => setActiveIndex(v))
+    return scrollIndex.on('change', (v) => {
+      setActiveIndex((prev) => {
+        if (prev !== v) sound.playScrollTick(v > prev ? 1 : -1)
+        return v
+      })
+    })
   }, [scrollIndex, reduced])
 
   const scrollToProject = useCallback(
@@ -339,7 +344,7 @@ function MoreProjectCard({ item, isDark }: { item: Project; isDark: boolean }) {
                 key={src}
                 src={src}
                 alt=""
-                className="h-14 w-8 rounded-[5px] object-cover object-top"
+                className="h-14 w-8 rounded-[2px] object-cover object-top"
               />
             ))}
           </span>

@@ -31,7 +31,7 @@ function PhoneShot({
       src={src}
       alt={alt}
       draggable={false}
-      className={`aspect-[9/19] w-full rounded-[5px] object-cover select-none ${className}`}
+      className={`aspect-[9/19] w-full rounded-[2px] object-cover select-none ${className}`}
       style={style}
     />
   )
