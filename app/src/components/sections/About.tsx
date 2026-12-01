@@ -38,6 +38,8 @@ const TECH = [
   'Widget tests',
   'StoreKit',
   'Play Billing',
+  'RevenueCat',
+  'Qonversion',
   'Gradle',
   'CocoaPods',
   'Fastlane',
@@ -124,29 +126,12 @@ export function About() {
         </div>
 
         <aside className="grid gap-4">
-          <Reveal delay={0.02} className="relative mx-auto w-full max-w-[220px] lg:mx-0">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-6 bottom-2 h-1/2 rounded-full blur-2xl"
-              style={{
-                background: isDark
-                  ? 'radial-gradient(circle, rgba(181,255,102,0.25), transparent 70%)'
-                  : 'radial-gradient(circle, rgba(181,255,102,0.4), transparent 70%)',
-              }}
-            />
-            <img
-              src="/vijay-portrait.png"
-              alt=""
-              className="relative z-10 mx-auto h-auto w-full object-contain object-bottom"
-              loading="lazy"
-            />
-          </Reveal>
           {[
             { label: 'SHIPPED', value: '35+ APPS', sub: 'Across 25 products' },
             { label: 'SCALE', value: '100K+ DAU', sub: '30% faster load times' },
             { label: 'LEADERSHIP', value: '4 DEVS LED', sub: 'BOSC Techlabs · Scrum' },
           ].map((card, i) => (
-            <Reveal key={card.label} delay={0.08 * (i + 1)} className={`rounded-2xl border p-5 ${isDark ? 'border-white/10 bg-white/5' : 'border-black/10 bg-white/80'}`}>
+            <Reveal key={card.label} delay={0.08 * i} className={`rounded-2xl border p-5 ${isDark ? 'border-white/10 bg-white/5' : 'border-black/10 bg-white/80'}`}>
               <p className="font-mono text-[10px] tracking-widest opacity-60">{card.label}</p>
               <p className="mt-2 font-display text-2xl font-bold">{card.value}</p>
               <p className="mt-1 text-sm opacity-70">{card.sub}</p>

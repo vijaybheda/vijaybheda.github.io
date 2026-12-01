@@ -40,8 +40,9 @@ export const STACK: StackItem[] = [
   { n: '03', title: 'Kotlin · Swift bridges', tag: 'Native', body: 'MethodChannel and EventChannel without wrappers.' },
   { n: '04', title: 'BLE · NFC · printers', tag: 'Hardware', body: 'Protocol-level work when SDKs fall short.' },
   { n: '05', title: 'Firebase · SQLite · sockets', tag: 'Data', body: 'Offline-first sync and live dispatch paths.' },
-  { n: '06', title: 'Fastlane · Shorebird · CI/CD', tag: 'Release', body: 'Multi-flavour builds and OTA Dart patches.' },
-  { n: '07', title: 'Isolates · CustomPainter', tag: 'Perf', body: 'Heavy work off the UI thread; bespoke rendering.' },
-  { n: '08', title: 'FlutterFlow + custom Flutter', tag: 'Builder', body: 'Rapid FlutterFlow delivery with native modules when the product outgrows the canvas — including LevelOut.' },
-  { n: '09', title: 'AI-assisted engineering', tag: 'Craft', body: 'Spec-driven workflows and token-aware delivery.' },
+  { n: '06', title: 'RevenueCat · Qonversion', tag: 'Monetization', body: 'Subscription and IAP analytics, entitlements, and paywall experiments across stores.' },
+  { n: '07', title: 'Fastlane · Shorebird · CI/CD', tag: 'Release', body: 'Multi-flavour builds and OTA Dart patches.' },
+  { n: '08', title: 'Isolates · CustomPainter', tag: 'Perf', body: 'Heavy work off the UI thread; bespoke rendering.' },
+  { n: '09', title: 'FlutterFlow + custom Flutter', tag: 'Builder', body: 'Rapid FlutterFlow delivery with native modules when the product outgrows the canvas — including LevelOut.' },
+  { n: '10', title: 'AI-assisted engineering', tag: 'Craft', body: 'Spec-driven workflows and token-aware delivery.' },
 ]

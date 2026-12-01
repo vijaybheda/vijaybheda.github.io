@@ -5,6 +5,7 @@
 [![Portfolio](https://img.shields.io/badge/portfolio-vijaybheda.github.io-0d0d0d?style=flat&labelColor=B5FF66&color=0d0d0d)](https://vijaybheda.github.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-vijaybheda-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/vijaybheda)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-%40vijay__bheda-25D366?style=flat&logo=whatsapp&logoColor=white)](https://wa.me/vijay_bheda)
+[![Calendly](https://img.shields.io/badge/Calendly-Book%20a%20call-006BFF?style=flat&logo=calendly&logoColor=white)](https://calendly.com/vijaybheda)
 [![CV](https://img.shields.io/badge/CV-PDF-111111?style=flat&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1m61kLuEY6p8x8-67LCK29c6NgX-5Nfh4/view?usp=sharing)
 
 I build production Flutter and native mobile apps — **7+ years**, **35+ shipped applications**, and work that reaches **100k+ daily users**. I’m strongest where the product touches real hardware: **BLE, NFC, thermal printers, and industrial scanners** via MethodChannel / EventChannel bridges when no vendor SDK exists.
@@ -24,9 +25,9 @@ I build production Flutter and native mobile apps — **7+ years**, **35+ shippe
 
 - **Live site:** https://vijaybheda.github.io/  
 - **GitHub:** https://github.com/vijaybheda  
-- **Stack:** Flutter, Dart, FlutterFlow, BLoC/VGV, Kotlin, Swift, Firebase, SQLite, BLE/NFC, Fastlane, Shorebird  
+- **Stack:** Flutter, Dart, FlutterFlow, BLoC/VGV, Kotlin, Swift, Firebase, SQLite, BLE/NFC, RevenueCat, Qonversion, Fastlane, Shorebird  
 
-Client work on the site is described by **sector and outcomes** only (NDA). To collaborate: [WhatsApp @vijay_bheda](https://wa.me/vijay_bheda) · use **Copy email** on the site (address is not shown in the UI).
+Client work on the site is described by **sector and outcomes** only (NDA). To collaborate: [Calendly](https://calendly.com/vijaybheda) · [WhatsApp @vijay_bheda](https://wa.me/vijay_bheda) · use **Copy email** on the site (address is not shown in the UI).
 
 ## Repo layout
 

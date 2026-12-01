@@ -97,6 +97,17 @@ export function Contact() {
             WHATSAPP {LINKS.whatsappLabel}
             <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
           </a>
+          <a
+            href={LINKS.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseEnter={() => sound.playHover()}
+            onClick={() => sound.playClick()}
+            className={`${linkClass} font-bold`}
+          >
+            BOOK A CALL
+            <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
+          </a>
           <button
             type="button"
             onMouseEnter={() => sound.playHover()}

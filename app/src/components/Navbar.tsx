@@ -165,11 +165,13 @@ export function Navbar({ activeSection }: { activeSection: string }) {
 
           <Magnetic
             as="a"
-            href="#contact"
+            href={LINKS.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => sound.playClick()}
             className="hover-lift cursor-pointer items-center gap-1.5 rounded-full border border-[#B5FF66] bg-[#B5FF66] px-5 py-2 font-mono text-xs font-bold tracking-wider text-black shadow-[0_0_15px_rgba(181,255,102,0.2)]"
           >
-            <span>GET IN TOUCH</span>
+            <span>BOOK A CALL</span>
             <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
           </Magnetic>
         </div>

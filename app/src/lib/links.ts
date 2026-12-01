@@ -9,4 +9,5 @@ export const LINKS = {
   /** WhatsApp username (no phone number on site). */
   whatsapp: 'https://wa.me/vijay_bheda',
   whatsappLabel: '@vijay_bheda',
+  calendly: 'https://calendly.com/vijaybheda',
 } as const
