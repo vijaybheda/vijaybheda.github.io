@@ -5,6 +5,7 @@ import {
   FEATURED_PROJECTS,
   MORE_PROJECTS,
   projectImages,
+  type Project,
 } from '../../data/projects'
 import { LINKS } from '../../lib/links'
 import { useLenisScroll } from '../../lib/lenis'
@@ -12,7 +13,6 @@ import { easeOut } from '../../lib/motion'
 import { sound } from '../../lib/sound'
 import { useTheme } from '../../lib/theme'
 import { MarqueeBand } from '../motion/MarqueeBand'
-import { PhoneFrame } from '../projects/PhoneFrame'
 import { ScreenshotCarousel } from '../projects/ScreenshotCarousel'
 import { ScrollIndicator } from '../projects/ScrollIndicator'
 import { SectionKicker } from '../typography/SectionKicker'
@@ -67,6 +67,7 @@ export function Projects() {
   const displayIndex = reduced ? manualIndex : activeIndex
   const displayProject = FEATURED_PROJECTS[displayIndex] ?? FEATURED_PROJECTS[0]
   const displayImages = useMemo(() => projectImages(displayProject), [displayProject])
+  const hasImages = displayImages.length > 0
 
   if (reduced) {
     return (
@@ -115,16 +116,18 @@ export function Projects() {
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
                 transition={{ duration: 0.45, ease: easeOut }}
-                className="grid h-full gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center"
+                className={`grid h-full gap-8 lg:items-center ${
+                  hasImages ? 'lg:grid-cols-[1.1fr_1fr]' : 'lg:grid-cols-1'
+                }`}
               >
-                <PhoneFrame isDark={isDark}>
+                {hasImages && (
                   <ScreenshotCarousel
                     images={displayImages}
                     alt={displayProject.heading}
                     caption={displayProject.imageCaption}
                     isDark={isDark}
                   />
-                </PhoneFrame>
+                )}
 
                 <motion.div
                   initial={false}
@@ -186,7 +189,7 @@ export function Projects() {
         </div>
       </motion.div>
 
-      <MoreProjectsIndex isDark={isDark} onPick={(id) => MORE_PROJECTS.findIndex((p) => p.id === id)} />
+      <MoreProjectsIndex isDark={isDark} />
     </section>
   )
 }
@@ -204,6 +207,7 @@ function ProjectsReduced({
   displayProject: (typeof FEATURED_PROJECTS)[0]
   displayImages: string[]
 }) {
+  const hasImages = displayImages.length > 0
   return (
     <section id="projects" className={`border-t px-6 py-24 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
       <SectionKicker>Selected builds</SectionKicker>
@@ -212,8 +216,10 @@ function ProjectsReduced({
       <div className="mt-6">
         <ScrollIndicator count={FEATURED_COUNT} active={activeIndex} onSelect={onSelect} isDark={isDark} />
       </div>
-      <div className="mt-10 grid gap-8 lg:grid-cols-2">
-        <ScreenshotCarousel images={displayImages} alt={displayProject.heading} isDark={isDark} />
+      <div className={`mt-10 grid gap-8 ${hasImages ? 'lg:grid-cols-2' : ''}`}>
+        {hasImages && (
+          <ScreenshotCarousel images={displayImages} alt={displayProject.heading} isDark={isDark} />
+        )}
         <motion.div className={`rounded-2xl border p-6 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
           <h3 className="text-card-title">{displayProject.heading}</h3>
           <p className="text-body mt-3">{displayProject.body}</p>
@@ -265,33 +271,112 @@ function ProjectsPrivacyNote({
   )
 }
 
-function MoreProjectsIndex({ isDark, onPick }: { isDark: boolean; onPick?: (id: string) => void }) {
+function MoreProjectsIndex({ isDark }: { isDark: boolean }) {
   if (MORE_PROJECTS.length === 0) return null
   return (
     <div className={`border-t px-6 py-16 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
       <SectionKicker>More builds</SectionKicker>
       <SectionTitle className="mt-3 text-2xl sm:text-3xl">Also shipped.</SectionTitle>
       <ProjectsPrivacyNote isDark={isDark} className="mt-4 max-w-2xl" />
+      <p className={`mt-2 font-mono text-[10px] tracking-widest opacity-50 ${isDark ? 'text-neutral-400' : ''}`}>
+        HOVER OR TAP A CARD FOR DETAILS
+      </p>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {MORE_PROJECTS.map((item) => (
           <li key={item.id}>
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick()
-                onPick?.(item.id)
-              }}
-              className={`hover-lift w-full rounded-xl border p-4 text-left ${isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/10 bg-white/70'}`}
-            >
-              <span className="font-mono text-[10px] opacity-50">{item.kicker.split('·')[0]}</span>
-              <span className="text-card-title mt-1 block text-base">{item.title}</span>
-              <span className="text-body mt-1 block text-xs opacity-70">
-                {item.tech.slice(0, 4).join(' · ')}
-              </span>
-            </button>
+            <MoreProjectCard item={item} isDark={isDark} />
           </li>
         ))}
       </ul>
+    </div>
+  )
+}
+
+function MoreProjectCard({ item, isDark }: { item: Project; isDark: boolean }) {
+  const [open, setOpen] = useState(false)
+  const shots = projectImages(item).slice(0, 4)
+
+  return (
+    <div
+      className={`group relative rounded-xl border transition ${
+        isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/10 bg-white/70'
+      } ${open ? 'z-10' : ''}`}
+      onMouseEnter={() => {
+        sound.playHover()
+        setOpen(true)
+      }}
+      onMouseLeave={() => setOpen(false)}
+      onFocusCapture={() => setOpen(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false)
+      }}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => {
+          sound.playClick()
+          // Hover devices use mouseenter/leave; touch toggles.
+          if (typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches) return
+          setOpen((v) => !v)
+        }}
+        className="hover-lift w-full rounded-xl p-4 text-left"
+      >
+        <span className="font-mono text-[10px] opacity-50">{item.kicker.split('·')[0]}</span>
+        <span className="text-card-title mt-1 block text-base">{item.heading}</span>
+        <span className="text-body mt-1 block text-xs opacity-70">
+          {item.tech.slice(0, 4).join(' · ')}
+        </span>
+        {shots.length > 0 && (
+          <span className="mt-3 flex gap-1.5">
+            {shots.map((src) => (
+              <img
+                key={src}
+                src={src}
+                alt=""
+                className="h-14 w-8 rounded-md object-cover object-top"
+              />
+            ))}
+          </span>
+        )}
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 4 }}
+            transition={{ duration: 0.2, ease: easeOut }}
+            className={`absolute left-0 right-0 top-full z-20 mt-1 rounded-xl border p-4 shadow-lg ${
+              isDark ? 'border-white/15 bg-neutral-950' : 'border-black/10 bg-white'
+            }`}
+          >
+            <p className={`text-body text-sm ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
+              {item.body}
+            </p>
+            {item.engineering && item.engineering.length > 0 && (
+              <ul className="mt-3 space-y-1.5 border-l-2 border-[#B5FF66]/60 pl-3">
+                {item.engineering.map((line) => (
+                  <li key={line} className={`text-body text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {item.tech.map((t) => (
+                <li
+                  key={t}
+                  className={`rounded-full px-2 py-0.5 font-mono text-[9px] ${isDark ? 'bg-white/10' : 'bg-black/5'}`}
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
