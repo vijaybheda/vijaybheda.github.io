@@ -1,4 +1,7 @@
+import { motion, useReducedMotion } from 'framer-motion'
+import { sound } from '../../lib/sound'
 import { useTheme } from '../../lib/theme'
+import { Reveal } from '../motion/Reveal'
 
 const STEPS = [
   {
@@ -20,20 +23,32 @@ const STEPS = [
 
 export function Story() {
   const { isDark } = useTheme()
+  const reduced = useReducedMotion() ?? false
 
   return (
     <section id="story" className={`border-t px-6 py-24 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
       <p className="font-mono text-[11px] tracking-widest text-neutral-500">FROM IDEA TO SOMETHING REAL</p>
-      <h2 className="mt-4 max-w-3xl font-display text-4xl tracking-tight sm:text-5xl">
+      <Reveal as="h2" delay={0.05} className="mt-4 max-w-3xl font-display text-4xl tracking-tight sm:text-5xl">
         Imagine, engineer, launch.
-      </h2>
+      </Reveal>
       <div className="mt-12 grid gap-8 md:grid-cols-3">
-        {STEPS.map((step) => (
-          <article key={step.title} className={`rounded-2xl border p-6 ${isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/10 bg-white/60'}`}>
-            <p className="font-mono text-[10px] tracking-widest opacity-60">{step.kicker}</p>
-            <h3 className="mt-4 font-display text-2xl font-bold">{step.title}</h3>
-            <p className={`mt-3 text-sm leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>{step.body}</p>
-          </article>
+        {STEPS.map((step, i) => (
+          <Reveal key={step.title} delay={0.1 * i}>
+            <motion.article
+              onMouseEnter={() => sound.playHover()}
+              whileHover={reduced ? undefined : { y: -6 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+              className={`hover-lift rounded-2xl border p-6 ${
+                isDark
+                  ? 'border-white/10 bg-white/[0.03] hover:border-[#c5ff00]/50'
+                  : 'border-black/10 bg-white/60 hover:border-emerald-600/40'
+              }`}
+            >
+              <p className="font-mono text-[10px] tracking-widest opacity-60">{step.kicker}</p>
+              <h3 className="mt-4 font-display text-2xl font-bold">{step.title}</h3>
+              <p className={`mt-3 text-sm leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>{step.body}</p>
+            </motion.article>
+          </Reveal>
         ))}
       </div>
     </section>

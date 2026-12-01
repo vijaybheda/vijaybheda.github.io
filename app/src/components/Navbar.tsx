@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Menu, Volume2, VolumeX, X } from 'lucide-react'
+import { ArrowUpRight, FileText, Menu, Volume2, VolumeX, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { LINKS } from '../lib/links'
 import { sound } from '../lib/sound'
 import { useTheme } from '../lib/theme'
+import { Magnetic } from './motion/Magnetic'
 
 const NAV = [
   { id: 'hero', label: 'HOME', href: '#hero' },
@@ -74,7 +76,7 @@ export function Navbar({ activeSection }: { activeSection: string }) {
                 href={item.href}
                 onMouseEnter={() => sound.playHover()}
                 onClick={() => sound.playClick()}
-                className={`relative flex items-center gap-1.5 py-1 uppercase transition-colors ${
+                className={`nav-link relative flex items-center gap-1.5 py-1 uppercase ${
                   active
                     ? isDark
                       ? 'font-bold text-[#c5ff00]'
@@ -146,15 +148,30 @@ export function Navbar({ activeSection }: { activeSection: string }) {
             )}
           </button>
 
-          <a
-            href="#contact"
-            onMouseEnter={() => sound.playHover()}
+          <Magnetic
+            as="a"
+            href={LINKS.cvPdf}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => sound.playClick()}
-            className="flex cursor-pointer items-center gap-1.5 rounded-full border border-[#c5ff00] bg-[#c5ff00] px-5 py-2 font-mono text-xs font-bold tracking-wider text-black shadow-[0_0_15px_rgba(197,255,0,0.2)] transition-all duration-300 hover:bg-emerald-400"
+            className={`hover-lift hover-fill cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] font-bold ${
+              isDark ? 'border-white/15 bg-white/5 text-neutral-200' : 'border-black/15 bg-black/5 text-neutral-800'
+            }`}
+          >
+            <FileText className="h-3.5 w-3.5" />
+            CV
+            <ArrowUpRight className="hover-arrow h-3 w-3" />
+          </Magnetic>
+
+          <Magnetic
+            as="a"
+            href="#contact"
+            onClick={() => sound.playClick()}
+            className="hover-lift cursor-pointer items-center gap-1.5 rounded-full border border-[#c5ff00] bg-[#c5ff00] px-5 py-2 font-mono text-xs font-bold tracking-wider text-black shadow-[0_0_15px_rgba(197,255,0,0.2)]"
           >
             <span>GET IN TOUCH</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+            <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
+          </Magnetic>
         </div>
 
         <button
@@ -185,6 +202,18 @@ export function Navbar({ activeSection }: { activeSection: string }) {
                 {item.label}
               </a>
             ))}
+            <a
+              href={LINKS.cvPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                sound.playClick()
+                setOpen(false)
+              }}
+              className="mt-2 inline-flex items-center gap-2 font-bold"
+            >
+              PDF CV <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       )}

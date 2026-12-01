@@ -1,10 +1,10 @@
+import { ArrowUpRight, FileText } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
+import { LINKS } from '../../lib/links'
 import { sound } from '../../lib/sound'
 import { useTheme } from '../../lib/theme'
-
-const EMAIL = 'bhedavijay489@gmail.com'
-const PHONE = '+91 75672 73674'
-const PHONE_TEL = '+917567273674'
+import { Magnetic } from '../motion/Magnetic'
+import { Reveal } from '../motion/Reveal'
 
 export function Contact() {
   const { isDark } = useTheme()
@@ -14,7 +14,7 @@ export function Contact() {
   const copyEmail = async () => {
     sound.playClick()
     try {
-      await navigator.clipboard.writeText(EMAIL)
+      await navigator.clipboard.writeText(LINKS.email)
       setCopied(true)
       sound.playSuccess()
       setTimeout(() => setCopied(false), 1800)
@@ -33,32 +33,76 @@ export function Contact() {
     const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`)
     sound.playSuccess()
     setStatus('Opening your mail client…')
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`
+    window.location.href = `mailto:${LINKS.email}?subject=${subject}&body=${body}`
   }
+
+  const linkClass = `hover-row group inline-flex w-fit items-center gap-2 ${
+    isDark ? 'hover:text-[#c5ff00]' : 'hover:text-emerald-700'
+  }`
 
   return (
     <section id="contact" className={`border-t px-6 py-24 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
       <p className="font-mono text-[11px] tracking-widest text-neutral-500">06 // INITIATE TRANSMISSION · [ RESPONSE SLA: &lt; 24 HOURS ]</p>
-      <h2 className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">Let&apos;s build something real.</h2>
+      <Reveal as="h2" delay={0.05} className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">
+        Let&apos;s build something real.
+      </Reveal>
       <p className={`mt-4 max-w-2xl ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
         Need a Senior Software Engineer for Flutter/native mobile, hardware bridges, or a team that has to ship? Let&apos;s talk.
       </p>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="flex flex-col gap-3 font-mono text-sm">
-          <a href="https://linkedin.com/in/vijaybheda" target="_blank" rel="noopener noreferrer" onClick={() => sound.playClick()}>
-            LINKEDIN ↗
+          <a
+            href={LINKS.cvPdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseEnter={() => sound.playHover()}
+            onClick={() => sound.playClick()}
+            className={`${linkClass} font-bold`}
+          >
+            <FileText className="h-3.5 w-3.5" />
+            PDF CV
+            <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
           </a>
-          <a href="https://github.com/vijaybheda" target="_blank" rel="noopener noreferrer" onClick={() => sound.playClick()}>
-            GITHUB ↗
+          <a
+            href={LINKS.linkedIn}
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseEnter={() => sound.playHover()}
+            onClick={() => sound.playClick()}
+            className={linkClass}
+          >
+            LINKEDIN
+            <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
           </a>
-          <a href={`tel:${PHONE_TEL}`} onClick={() => sound.playClick()}>
-            {PHONE}
+          <a
+            href={LINKS.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseEnter={() => sound.playHover()}
+            onClick={() => sound.playClick()}
+            className={linkClass}
+          >
+            GITHUB
+            <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
           </a>
-          <button type="button" onClick={copyEmail} className="w-fit text-left font-bold">
+          <a
+            href={`tel:${LINKS.phoneTel}`}
+            onMouseEnter={() => sound.playHover()}
+            onClick={() => sound.playClick()}
+            className={linkClass}
+          >
+            {LINKS.phoneDisplay}
+          </a>
+          <button
+            type="button"
+            onMouseEnter={() => sound.playHover()}
+            onClick={copyEmail}
+            className="hover-row w-fit text-left font-bold"
+          >
             {copied ? 'COPIED ✓' : 'COPY EMAIL'}
           </button>
-          <p className="text-xs opacity-50">Dispatches to {EMAIL}</p>
+          <p className="text-xs opacity-50">Dispatches to {LINKS.email}</p>
         </div>
 
         <form onSubmit={onSubmit} className="grid gap-4">
@@ -68,7 +112,7 @@ export function Contact() {
               name="name"
               required
               placeholder="Alex Rivera"
-              className={`rounded-xl border px-4 py-3 font-sans text-sm outline-none focus:border-[#c5ff00] ${
+              className={`rounded-xl border px-4 py-3 font-sans text-sm outline-none transition focus:border-[#c5ff00] ${
                 isDark ? 'border-white/15 bg-white/5' : 'border-black/15 bg-white'
               }`}
             />
@@ -80,7 +124,7 @@ export function Contact() {
               type="email"
               required
               placeholder="alex@company.com"
-              className={`rounded-xl border px-4 py-3 font-sans text-sm outline-none focus:border-[#c5ff00] ${
+              className={`rounded-xl border px-4 py-3 font-sans text-sm outline-none transition focus:border-[#c5ff00] ${
                 isDark ? 'border-white/15 bg-white/5' : 'border-black/15 bg-white'
               }`}
             />
@@ -92,17 +136,19 @@ export function Contact() {
               required
               rows={5}
               placeholder="We need a senior Flutter / native mobile engineer for…"
-              className={`rounded-xl border px-4 py-3 font-sans text-sm outline-none focus:border-[#c5ff00] ${
+              className={`rounded-xl border px-4 py-3 font-sans text-sm outline-none transition focus:border-[#c5ff00] ${
                 isDark ? 'border-white/15 bg-white/5' : 'border-black/15 bg-white'
               }`}
             />
           </label>
-          <button
+          <Magnetic
+            as="button"
             type="submit"
-            className="w-fit rounded-full border border-[#c5ff00] bg-[#c5ff00] px-6 py-3 font-mono text-xs font-bold tracking-wider text-black"
+            className="hover-lift w-fit items-center gap-2 rounded-full border border-[#c5ff00] bg-[#c5ff00] px-6 py-3 font-mono text-xs font-bold tracking-wider text-black"
           >
             SEND TRANSMISSION
-          </button>
+            <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
+          </Magnetic>
           {status && <p className="font-mono text-xs opacity-70">{status}</p>}
         </form>
       </div>

@@ -1,5 +1,7 @@
+import { motion, useReducedMotion } from 'framer-motion'
 import { sound } from '../../lib/sound'
 import { useTheme } from '../../lib/theme'
+import { Reveal } from '../motion/Reveal'
 
 const ROLES = [
   {
@@ -34,33 +36,47 @@ const ROLES = [
 
 export function Experience() {
   const { isDark } = useTheme()
+  const reduced = useReducedMotion() ?? false
 
   return (
     <section id="experience" className={`border-t px-6 py-24 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
       <p className="font-mono text-[11px] tracking-widest text-neutral-500">LEARNING • BUILDING • SHIPPING</p>
-      <h2 className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">Career journey.</h2>
-      <ol className="mt-12 space-y-6">
-        {ROLES.map((role) => (
-          <li
-            key={`${role.org}-${role.dates}`}
-            className={`rounded-2xl border p-6 ${isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/10 bg-white/70'}`}
-          >
-            <p className="font-mono text-[10px] tracking-widest opacity-60">{role.dates}</p>
-            <h3 className="mt-2 text-xl font-bold">{role.title}</h3>
-            <a
-              href={role.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => sound.playClick()}
-              className={`mt-1 inline-flex items-center gap-1 font-mono text-xs transition hover:underline ${
-                isDark ? 'text-[#c5ff00]' : 'text-emerald-700'
-              }`}
-            >
-              {role.org} <span aria-hidden>↗</span>
-            </a>
-            <p className={`mt-3 max-w-3xl text-sm leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
-              {role.body}
-            </p>
+      <Reveal as="h2" delay={0.05} className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">
+        Career journey.
+      </Reveal>
+      <ol className="mt-12 list-none space-y-6">
+        {ROLES.map((role, i) => (
+          <li key={`${role.org}-${role.dates}`}>
+            <Reveal delay={0.08 * i}>
+              <motion.div
+                onMouseEnter={() => sound.playHover()}
+                whileHover={reduced ? undefined : { y: -3, x: 4 }}
+                transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                className={`hover-lift rounded-2xl border p-6 ${
+                  isDark
+                    ? 'border-white/10 bg-white/[0.03] hover:border-[#c5ff00]/45'
+                    : 'border-black/10 bg-white/70 hover:border-emerald-600/35'
+                }`}
+              >
+                <p className="font-mono text-[10px] tracking-widest opacity-60">{role.dates}</p>
+                <h3 className="mt-2 text-xl font-bold">{role.title}</h3>
+                <a
+                  href={role.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={() => sound.playHover()}
+                  onClick={() => sound.playClick()}
+                  className={`mt-1 inline-flex items-center gap-1 font-mono text-xs ${
+                    isDark ? 'text-[#c5ff00]' : 'text-emerald-700'
+                  }`}
+                >
+                  {role.org} <span aria-hidden className="hover-arrow inline-block">↗</span>
+                </a>
+                <p className={`mt-3 max-w-3xl text-sm leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
+                  {role.body}
+                </p>
+              </motion.div>
+            </Reveal>
           </li>
         ))}
       </ol>

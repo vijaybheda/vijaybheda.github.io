@@ -1,6 +1,9 @@
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useState } from 'react'
 import { sound } from '../../lib/sound'
+import { easeOut } from '../../lib/motion'
 import { useTheme } from '../../lib/theme'
+import { Reveal } from '../motion/Reveal'
 
 const PANELS = [
   {
@@ -59,13 +62,16 @@ const PANELS = [
 
 export function Engine() {
   const { isDark } = useTheme()
+  const reduced = useReducedMotion()
   const [active, setActive] = useState(PANELS[0].id)
   const panel = PANELS.find((p) => p.id === active) ?? PANELS[0]
 
   return (
     <section id="engine" className={`border-t px-6 py-24 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
       <p className="font-mono text-[11px] tracking-widest text-neutral-500">THE THINKING BEHIND THE BUILD</p>
-      <h2 className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">Inside the Flutter engine.</h2>
+      <Reveal as="h2" delay={0.05} className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">
+        Inside the Flutter engine.
+      </Reveal>
       <p className={`mt-4 max-w-2xl ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
         Four pillars from the CV — architecture, hardware bridges, release systems, and production-scale performance.
       </p>
@@ -75,39 +81,57 @@ export function Engine() {
           {PANELS.map((item) => {
             const on = item.id === active
             return (
-              <button
+              <motion.button
                 key={item.id}
                 type="button"
+                onMouseEnter={() => sound.playHover()}
                 onClick={() => {
                   sound.playClick()
                   setActive(item.id)
                 }}
-                className={`rounded-xl border px-4 py-3 text-left font-mono text-[11px] tracking-wide transition ${
+                whileHover={reduced || on ? undefined : { x: 8 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 28 }}
+                className={`hover-row rounded-xl border px-4 py-3 text-left font-mono text-[11px] tracking-wide ${
                   on
                     ? 'border-[#c5ff00] bg-white text-[#0d0d0d]'
                     : isDark
-                      ? 'border-white/10 bg-white/5 text-neutral-400'
-                      : 'border-black/10 bg-white/70 text-neutral-600'
+                      ? 'border-white/10 bg-white/5 text-neutral-400 hover:border-white/25'
+                      : 'border-black/10 bg-white/70 text-neutral-600 hover:border-black/25'
                 }`}
               >
                 {item.tab}
-              </button>
+              </motion.button>
             )
           })}
         </div>
 
         <article className={`rounded-2xl border p-6 sm:p-8 ${isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/10 bg-white/80'}`}>
-          <p className="font-mono text-[10px] tracking-widest opacity-60">{panel.kicker}</p>
-          <h3 className="mt-3 text-2xl font-bold">{panel.title}</h3>
-          <p className={`mt-4 max-w-2xl leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>{panel.body}</p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {panel.features.map(([title, sub]) => (
-              <li key={title} className={`rounded-xl border p-4 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
-                <strong className="block text-sm">{title}</strong>
-                <span className="mt-1 block text-xs opacity-70">{sub}</span>
-              </li>
-            ))}
-          </ul>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={panel.id}
+              initial={reduced ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: -12 }}
+              transition={{ duration: 0.4, ease: easeOut }}
+            >
+              <p className="font-mono text-[10px] tracking-widest opacity-60">{panel.kicker}</p>
+              <h3 className="mt-3 text-2xl font-bold">{panel.title}</h3>
+              <p className={`mt-4 max-w-2xl leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>{panel.body}</p>
+              <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+                {panel.features.map(([title, sub]) => (
+                  <li
+                    key={title}
+                    className={`hover-lift rounded-xl border p-4 ${
+                      isDark ? 'border-white/10 hover:border-[#c5ff00]/40' : 'border-black/10 hover:border-emerald-600/40'
+                    }`}
+                  >
+                    <strong className="block text-sm">{title}</strong>
+                    <span className="mt-1 block text-xs opacity-70">{sub}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </AnimatePresence>
         </article>
       </div>
     </section>

@@ -1,8 +1,24 @@
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight, FileText } from 'lucide-react'
+import { LINKS } from '../../lib/links'
+import { CountUp } from '../motion/CountUp'
+import { LineReveal } from '../motion/LineReveal'
+import { Magnetic } from '../motion/Magnetic'
+import { RotatingWord } from '../motion/RotatingWord'
 import { sound } from '../../lib/sound'
+import { easeOut, revealTransition } from '../../lib/motion'
 import { useTheme } from '../../lib/theme'
 
-export function Hero() {
+const STAGGER = 0.12
+
+type Props = {
+  introDone: boolean
+}
+
+export function Hero({ introDone }: Props) {
   const { isDark } = useTheme()
+  const reduced = useReducedMotion() ?? false
+  const animateIn = introDone || reduced
 
   return (
     <section id="hero" className="relative flex min-h-screen flex-col justify-center px-6 pb-24 pt-28 sm:px-10">
@@ -17,18 +33,35 @@ export function Hero() {
       />
 
       <p className="relative font-mono text-[11px] tracking-widest text-neutral-500">
-        [ AVAILABLE FOR FULL-TIME &amp; CONTRACT ROLES ]
+        <LineReveal delay={STAGGER * 0} active={animateIn}>
+          [ AVAILABLE FOR FULL-TIME &amp; CONTRACT ROLES ]
+        </LineReveal>
       </p>
       <p className={`relative mt-2 font-mono text-[11px] tracking-widest ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
-        [ FLUTTER • NATIVE ANDROID/IOS • BLE/NFC • BLOC • CI/CD ]
+        <LineReveal delay={STAGGER * 1} active={animateIn}>
+          [ FLUTTER • NATIVE ANDROID/IOS • BLE/NFC • BLOC • CI/CD ]
+        </LineReveal>
       </p>
 
-      <h1 className="relative mt-8 font-display text-[clamp(2.8rem,11vw,6.75rem)] leading-[0.95] tracking-tight">
-        <span className="block">Explore my</span>
-        <span className="block italic">portfolio.</span>
+      <h1 className="relative mt-8 font-display text-[clamp(2.4rem,10vw,6.25rem)] leading-[0.92] tracking-tight">
+        <LineReveal delay={STAGGER * 2} active={animateIn}>
+          Vijay builds
+        </LineReveal>
+        <LineReveal delay={STAGGER * 3} active={animateIn}>
+          <RotatingWord
+            paused={!animateIn}
+            className={isDark ? 'text-[#c5ff00]' : 'text-emerald-600'}
+          />{' '}
+          mobile apps.
+        </LineReveal>
       </h1>
 
-      <div className="relative mt-8 flex flex-wrap items-center gap-4">
+      <motion.div
+        className="relative mt-8 flex flex-wrap items-center gap-4"
+        initial={reduced ? false : { opacity: 0, y: 24 }}
+        animate={animateIn ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        transition={{ ...revealTransition, delay: STAGGER * 5 }}
+      >
         <div
           className={`flex items-center gap-3 rounded-2xl border px-4 py-3 ${
             isDark ? 'border-white/10 bg-white/5' : 'border-black/10 bg-white/90'
@@ -41,36 +74,114 @@ export function Hero() {
           </div>
         </div>
         <ul className="flex flex-wrap gap-2">
-          {['Senior Software Engineer', 'Flutter & Native', 'Hardware / IoT'].map((label) => (
-            <li
+          {['Senior Software Engineer', 'Flutter & Native', 'Hardware / IoT'].map((label, i) => (
+            <motion.li
               key={label}
+              initial={reduced ? false : { opacity: 0, y: 12 }}
+              animate={animateIn ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.7, ease: easeOut, delay: STAGGER * 5 + 0.08 * i }}
               className={`rounded-full px-3 py-1.5 font-mono text-[10px] tracking-wide ${
                 isDark ? 'bg-white/5 text-neutral-300' : 'bg-black/5 text-neutral-700'
               }`}
             >
               {label}
-            </li>
+            </motion.li>
           ))}
         </ul>
-      </div>
+      </motion.div>
 
-      <p className={`relative mt-8 max-w-2xl text-base leading-relaxed sm:text-lg ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
-        Senior Software Engineer focused on impactful, user-centred mobile apps — 7+ years, 35+ shipped products.
+      <motion.p
+        className={`relative mt-8 max-w-2xl text-base leading-relaxed sm:text-lg ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}
+        initial={reduced ? false : { opacity: 0, y: 24 }}
+        animate={animateIn ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        transition={{ ...revealTransition, delay: STAGGER * 6 }}
+      >
+        Senior Software Engineer focused on user-centred mobile products — 7+ years, 35+ shipped apps.
         Flutter architecture, native Kotlin/Swift bridges, and hardware work (BLE, NFC, printers, PDAs) when no SDK exists to lean on.
-      </p>
+      </motion.p>
 
-      <div className="relative mt-10 flex flex-wrap gap-6 font-mono text-xs tracking-widest">
-        <a href="#projects" onClick={() => sound.playClick()} className={isDark ? 'text-neutral-400' : 'text-neutral-600'}>
-          [ SELECTED WORK ]
-        </a>
-        <a href="#about" onClick={() => sound.playClick()} className={`font-bold ${isDark ? 'text-white' : 'text-black'}`}>
+      <motion.ul
+        className="relative mt-10 grid gap-6 sm:grid-cols-3 sm:gap-8"
+        initial={reduced ? false : { opacity: 0, y: 20 }}
+        animate={animateIn ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+        transition={{ ...revealTransition, delay: STAGGER * 7 }}
+      >
+        {[
+          { n: 7, suffix: '+', label: 'Years in mobile development.' },
+          { n: 35, suffix: '+', label: 'Production apps contributed to.' },
+          { n: 100, suffix: 'K+', label: 'Peak DAU on a news product.' },
+        ].map((stat) => (
+          <li key={stat.label}>
+            <p className="font-display text-3xl tracking-tight sm:text-4xl">
+              <CountUp value={stat.n} suffix={stat.suffix} />
+            </p>
+            <p className={`mt-1 max-w-[18ch] text-sm leading-snug ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+              {stat.label}
+            </p>
+          </li>
+        ))}
+      </motion.ul>
+
+      <motion.div
+        className="relative mt-10 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest"
+        initial={reduced ? false : { opacity: 0, y: 16 }}
+        animate={animateIn ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+        transition={{ ...revealTransition, delay: STAGGER * 8 }}
+      >
+        <Magnetic
+          as="a"
+          href="#projects"
+          onClick={() => sound.playClick()}
+          className={`hover-lift hover-fill items-center gap-2 rounded-full border px-5 py-2.5 font-bold ${
+            isDark ? 'border-white/20 bg-white/5 text-white' : 'border-black/20 bg-white text-black'
+          }`}
+        >
+          SELECTED WORK
+          <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
+        </Magnetic>
+        <Magnetic
+          as="a"
+          href={LINKS.cvPdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => sound.playClick()}
+          className="hover-lift items-center gap-2 rounded-full border border-[#c5ff00] bg-[#c5ff00] px-5 py-2.5 font-bold text-black shadow-[0_0_18px_rgba(197,255,0,0.22)]"
+        >
+          <FileText className="h-3.5 w-3.5" />
+          PDF CV
+          <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
+        </Magnetic>
+        <a
+          href="#about"
+          onMouseEnter={() => sound.playHover()}
+          onClick={() => sound.playClick()}
+          className={`hover-row ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}
+        >
           [ SCROLL TO EXPLORE ]
         </a>
-      </div>
+      </motion.div>
 
-      <p className="relative mt-16 font-mono text-[11px] tracking-widest text-neutral-500">
+      <motion.p
+        className="relative mt-16 font-mono text-[11px] tracking-widest text-neutral-500"
+        initial={reduced ? false : { opacity: 0 }}
+        animate={animateIn ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 0.8, delay: STAGGER * 9 }}
+      >
         [ GANDHINAGAR, GUJARAT, INDIA ]
-      </p>
+      </motion.p>
+
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute bottom-8 right-6 hidden items-center gap-2 font-mono text-[10px] tracking-widest text-neutral-500 sm:flex"
+        initial={reduced ? false : { opacity: 0 }}
+        animate={animateIn ? { opacity: 0.7 } : { opacity: 0 }}
+        transition={{ delay: STAGGER * 10, duration: 1 }}
+      >
+        <span className="relative h-8 w-px overflow-hidden bg-neutral-500/40">
+          <span className="absolute inset-x-0 top-0 h-1/2 w-full animate-[scrollCue_1.8s_ease-in-out_infinite] bg-neutral-500" />
+        </span>
+        SCROLL
+      </motion.div>
     </section>
   )
 }

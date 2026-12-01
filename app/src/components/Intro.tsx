@@ -46,22 +46,24 @@ export function Intro({ onComplete }: { onComplete: () => void }) {
                 transition={{ duration: 1.6, ease: 'easeInOut' }}
               />
             </svg>
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35 }}
-              className="font-display text-4xl tracking-tight"
-            >
-              Vijay<span className={isDark ? 'text-[#c5ff00]' : 'text-emerald-600'}>.</span>
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.7 }}
-              className="mt-3 font-mono text-[10px] tracking-widest opacity-60"
-            >
-              ENTER PORTFOLIO
-            </motion.p>
+            <div className="overflow-hidden font-display text-4xl tracking-tight">
+              <motion.p
+                initial={{ y: '110%' }}
+                animate={{ y: 0 }}
+                transition={{ delay: 0.12, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              >
+                Vijay<span className={isDark ? 'text-[#c5ff00]' : 'text-emerald-600'}>.</span>
+              </motion.p>
+            </div>
+            <div className="mt-3 overflow-hidden font-mono text-[10px] tracking-widest opacity-60">
+              <motion.p
+                initial={{ y: '110%' }}
+                animate={{ y: 0 }}
+                transition={{ delay: 0.42, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              >
+                ENTER PORTFOLIO
+              </motion.p>
+            </div>
           </div>
         </motion.div>
       )}

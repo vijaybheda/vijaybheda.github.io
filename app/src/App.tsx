@@ -41,7 +41,7 @@ function Portfolio() {
       {!ready && <Intro onComplete={() => setReady(true)} />}
       <Navbar activeSection={activeSection} />
       <main className={isDark ? 'bg-[#080808] text-white' : 'bg-[#f6f6f3] text-[#0d0d0d]'}>
-        <Hero />
+        <Hero introDone={ready} />
         <About />
         <Story />
         <Engine />

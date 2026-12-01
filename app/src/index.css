@@ -55,3 +55,102 @@ html.dark body {
   background: #c5ff00;
   color: #000;
 }
+
+@keyframes scrollCue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* Fine-pointer hover language (Bashar-inspired) */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease,
+      background-color 0.3s ease,
+      box-shadow 0.35s ease,
+      color 0.25s ease,
+      padding 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-3px);
+  }
+
+  .hover-fill:hover {
+    background: #c5ff00;
+    border-color: #c5ff00;
+    color: #0d0d0d;
+  }
+
+  .hover-arrow {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .hover-arrow,
+  a:hover .hover-arrow,
+  button:hover .hover-arrow {
+    transform: rotate(-45deg);
+  }
+
+  .hover-pad:hover {
+    padding-left: 1.1rem;
+  }
+
+  .hover-row {
+    transition:
+      padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease,
+      background-color 0.3s ease,
+      color 0.25s ease;
+  }
+
+  .hover-row:hover {
+    padding-left: 1.15rem;
+  }
+
+  .hover-row:hover .hover-row-title {
+    color: #059669;
+  }
+
+  .dark .hover-row:hover .hover-row-title,
+  html.dark .hover-row:hover .hover-row-title {
+    color: #c5ff00;
+  }
+
+  .nav-link {
+    transition: color 0.25s ease;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: right;
+    background: currentColor;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift:hover,
+  .hover-pad:hover,
+  .hover-row:hover {
+    transform: none;
+    padding-left: inherit;
+  }
+}

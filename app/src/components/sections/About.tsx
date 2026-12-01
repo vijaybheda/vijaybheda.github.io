@@ -1,5 +1,9 @@
+import { ArrowUpRight, FileText } from 'lucide-react'
+import { LINKS } from '../../lib/links'
 import { sound } from '../../lib/sound'
 import { useTheme } from '../../lib/theme'
+import { Magnetic } from '../motion/Magnetic'
+import { Reveal } from '../motion/Reveal'
 
 const TECH = [
   'Flutter',
@@ -53,7 +57,9 @@ export function About() {
 
   return (
     <section id="about" className={`border-t px-6 py-24 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
-      <p className="font-mono text-[11px] tracking-widest text-neutral-500">01 // WHO I AM</p>
+      <Reveal>
+        <p className="font-mono text-[11px] tracking-widest text-neutral-500">01 // WHO I AM</p>
+      </Reveal>
       <p className="mt-2 font-mono text-[11px] tracking-widest text-emerald-600 dark:text-[#c5ff00]">
         [ STATUS: OPEN TO SENIOR MOBILE ENGINEERING ROLES ]
       </p>
@@ -63,9 +69,9 @@ export function About() {
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.4fr_0.8fr]">
         <div>
-          <h2 className="font-display text-4xl tracking-tight sm:text-5xl">
+          <Reveal as="h2" delay={0.05} className="font-display text-4xl tracking-tight sm:text-5xl">
             About <span className={isDark ? 'text-[#c5ff00]' : 'text-emerald-600'}>Vijay.</span>
-          </h2>
+          </Reveal>
           <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-black/80 px-3 py-1 font-mono text-[10px] text-white dark:bg-white/10">
             <span className="h-2 w-2 rounded-full bg-emerald-400" /> ONLINE // ACTIVE
           </p>
@@ -79,24 +85,41 @@ export function About() {
             including BLE, NFC, thermal printers and industrial PDA scanners.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
+            <Magnetic
+              as="a"
               href="#engine"
               onClick={() => sound.playClick()}
-              className={`rounded-full border px-5 py-2 font-mono text-xs font-bold ${
+              className={`hover-lift hover-fill items-center gap-2 rounded-full border px-5 py-2 font-mono text-xs font-bold ${
                 isDark ? 'border-white/20 bg-white/5' : 'border-black/20 bg-neutral-100'
               }`}
             >
               FLUTTER ENGINE
-            </a>
-            <a
-              href="https://linkedin.com/in/vijaybheda"
+            </Magnetic>
+            <Magnetic
+              as="a"
+              href={LINKS.cvPdf}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => sound.playClick()}
-              className="rounded-full border border-[#c5ff00] bg-[#c5ff00] px-5 py-2 font-mono text-xs font-bold text-black"
+              className="hover-lift items-center gap-2 rounded-full border border-[#c5ff00] bg-[#c5ff00] px-5 py-2 font-mono text-xs font-bold text-black shadow-[0_0_18px_rgba(197,255,0,0.25)]"
             >
-              RESUME / LINKEDIN
-            </a>
+              <FileText className="h-3.5 w-3.5" />
+              PDF CV
+              <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
+            </Magnetic>
+            <Magnetic
+              as="a"
+              href={LINKS.linkedIn}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => sound.playClick()}
+              className={`hover-lift hover-fill items-center gap-2 rounded-full border px-5 py-2 font-mono text-xs font-bold ${
+                isDark ? 'border-white/20 bg-white/5' : 'border-black/20 bg-neutral-100'
+              }`}
+            >
+              LINKEDIN
+              <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
+            </Magnetic>
           </div>
         </div>
 
@@ -105,15 +128,12 @@ export function About() {
             { label: 'SHIPPED', value: '35+ APPS', sub: 'Across 25 products' },
             { label: 'SCALE', value: '100K+ DAU', sub: '30% faster load times' },
             { label: 'LEADERSHIP', value: '4 DEVS LED', sub: 'BOSC Techlabs · Scrum' },
-          ].map((card) => (
-            <div
-              key={card.label}
-              className={`rounded-2xl border p-5 ${isDark ? 'border-white/10 bg-white/5' : 'border-black/10 bg-white/80'}`}
-            >
+          ].map((card, i) => (
+            <Reveal key={card.label} delay={0.08 * i} className={`rounded-2xl border p-5 ${isDark ? 'border-white/10 bg-white/5' : 'border-black/10 bg-white/80'}`}>
               <p className="font-mono text-[10px] tracking-widest opacity-60">{card.label}</p>
               <p className="mt-2 font-display text-2xl font-bold">{card.value}</p>
               <p className="mt-1 text-sm opacity-70">{card.sub}</p>
-            </div>
+            </Reveal>
           ))}
         </aside>
       </div>

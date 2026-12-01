@@ -1,4 +1,7 @@
+import { motion, useReducedMotion } from 'framer-motion'
+import { sound } from '../../lib/sound'
 import { useTheme } from '../../lib/theme'
+import { Reveal } from '../motion/Reveal'
 
 const SERVICES = [
   {
@@ -36,23 +39,32 @@ const STACK = [
 
 export function Services() {
   const { isDark } = useTheme()
+  const reduced = useReducedMotion() ?? false
 
   return (
     <section id="services" className={`border-t px-6 py-24 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
       <p className="font-mono text-[11px] tracking-widest text-neutral-500">ENGINEERING CAPABILITIES // READY TO SHIP</p>
-      <h2 className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">The services I provide.</h2>
+      <Reveal as="h2" delay={0.05} className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">
+        The services I provide.
+      </Reveal>
       <div className="mt-12 grid gap-4 md:grid-cols-2">
-        {SERVICES.map((s) => (
-          <article
-            key={s.n}
-            className={`rounded-2xl border p-6 transition hover:border-[#c5ff00] ${
-              isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/10 bg-white/70'
-            }`}
-          >
-            <p className="font-mono text-[11px] opacity-50">{s.n}</p>
-            <h3 className="mt-3 text-lg font-bold tracking-wide">{s.title}</h3>
-            <p className={`mt-3 text-sm leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>{s.body}</p>
-          </article>
+        {SERVICES.map((s, i) => (
+          <Reveal key={s.n} delay={0.06 * i}>
+            <motion.article
+              onMouseEnter={() => sound.playHover()}
+              whileHover={reduced ? undefined : { y: -4, scale: 1.01 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+              className={`hover-lift rounded-2xl border p-6 ${
+                isDark
+                  ? 'border-white/10 bg-white/[0.03] hover:border-[#c5ff00]/70 hover:bg-white/[0.06]'
+                  : 'border-black/10 bg-white/70 hover:border-emerald-600/50 hover:bg-white'
+              }`}
+            >
+              <p className="font-mono text-[11px] opacity-50">{s.n}</p>
+              <h3 className="mt-3 text-lg font-bold tracking-wide">{s.title}</h3>
+              <p className={`mt-3 text-sm leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>{s.body}</p>
+            </motion.article>
+          </Reveal>
         ))}
       </div>
 
@@ -60,21 +72,24 @@ export function Services() {
       <h3 className="mt-3 font-display text-3xl tracking-tight">Tools that earn their place.</h3>
       <ul className="mt-8 grid gap-3 md:grid-cols-2">
         {STACK.map((item) => (
-          <li
+          <motion.li
             key={item.n}
-            className={`flex items-start justify-between gap-4 rounded-xl border px-4 py-4 ${
-              isDark ? 'border-white/10' : 'border-black/10'
+            onMouseEnter={() => sound.playHover()}
+            whileHover={reduced ? undefined : { x: 6 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+            className={`hover-row flex items-start justify-between gap-4 rounded-xl border px-4 py-4 ${
+              isDark ? 'border-white/10 hover:border-white/25' : 'border-black/10 hover:border-black/20'
             }`}
           >
             <div>
               <p className="font-mono text-[10px] opacity-50">{item.n}</p>
-              <p className="mt-1 font-semibold">{item.title}</p>
+              <p className="hover-row-title mt-1 font-semibold">{item.title}</p>
               <p className={`mt-1 text-sm ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>{item.body}</p>
             </div>
             <span className="shrink-0 rounded-full bg-[#c5ff00]/80 px-2 py-1 font-mono text-[10px] font-bold text-black">
               {item.tag}
             </span>
-          </li>
+          </motion.li>
         ))}
       </ul>
     </section>
