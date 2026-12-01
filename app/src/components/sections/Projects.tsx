@@ -99,7 +99,7 @@ export function Projects() {
               <SectionKicker>Selected builds · 35+ shipped apps</SectionKicker>
               <SectionTitle className="mt-4 text-4xl sm:text-5xl">Featured work.</SectionTitle>
               <p className={`text-body mt-3 max-w-xl ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
-                Scroll to move through featured builds — including FocusTide, my own product on Indus Appstore.
+                Featured builds with real app screenshots — including FocusTide, my own product on Indus Appstore.
               </p>
               <ProjectsPrivacyNote isDark={isDark} className="mt-3 max-w-xl" />
             </div>

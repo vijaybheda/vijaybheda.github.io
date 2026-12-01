@@ -50,6 +50,18 @@ export const NDA_PROJECT_MAP: NdaProjectEntry[] = [
     researchNotes: 'Store links for private reference only — not linked from the public site',
   },
   {
+    id: 'maternal',
+    realName: 'The Birth Code',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.thebirthcode.sqr',
+    researchNotes: 'Store link private only — public site stays sector-named',
+  },
+  {
+    id: 'property',
+    realName: 'Vesper Capital',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.vesper.capitalapp',
+    researchNotes: 'Store link private only — public site stays sector-named',
+  },
+  {
     id: 'nfc',
     realName: 'NFC Tag Writer & Reader',
   },

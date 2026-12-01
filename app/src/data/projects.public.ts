@@ -21,6 +21,7 @@ export const PROJECTS: Project[] = [
     title: 'FocusTide — Pomodoro focus timer',
     kicker: '00 / PRODUCTIVITY · OWN PRODUCT · INDUS APPSTORE',
     heading: 'FocusTide',
+    featured: true,
     body: 'Pomodoro timer I shipped myself. Focus / short break / long break stages with a rising water-level UI, local settings via GetStorage, and a 90-day focus history. No account, no ads. Live on Indus Appstore.',
     tech: ['Flutter', 'BLoC / Cubit', 'GetStorage', 'Local notifications', 'Firebase Remote Config', 'In-app review'],
     engineering: [
@@ -29,7 +30,6 @@ export const PROJECTS: Project[] = [
       'GetStorage for settings, streaks, and history',
       'Review prompts + flexible update hooks for store builds',
     ],
-    featured: true,
     href: 'https://indusapp.store/ciult3zh',
     linkLabel: 'VIEW ON INDUS APPSTORE',
     images: [
@@ -47,6 +47,7 @@ export const PROJECTS: Project[] = [
     title: 'Market & financial news platform',
     kicker: '01 / MEDIA · 100K+ DAU',
     heading: 'Market & financial news',
+    featured: true,
     body: 'BLoC + Repository so market streams stay off the UI thread under heavy payloads. Custom WebView article reader for charts, tables, and publisher scripts. Premium / registered / guest tiers with paywalls and offline bookmarks. Cut load time ~30% at 100k+ DAU.',
     tech: ['Flutter', 'BLoC', 'Repository', 'WebView', 'REST', 'Caching', 'CI/CD'],
     engineering: [
@@ -55,7 +56,6 @@ export const PROJECTS: Project[] = [
       'Feature gating across premium / guest',
       '~30% faster load after feed/article memory work',
     ],
-    featured: true,
     images: [
       '/projects/news/01.png',
       '/projects/news/02.png',
@@ -70,6 +70,7 @@ export const PROJECTS: Project[] = [
     title: 'Sports & nonprofit fundraising platform',
     kicker: '02 / FUNDRAISING · $87M+ RAISED · 50K+ DAILY USERS',
     heading: 'Fundraising platform',
+    featured: true,
     body: 'Flutter app built from scratch for schools, teams, and nonprofits. Modular widgets for multi-team / multi-campaign / multi-role. Stripe Checkout, Google Maps, real-time sales leaderboards, QR/SMS/social share, plus AI models for donor engagement. ~50k daily users, $87M+ raised across 9,000+ groups.',
     tech: ['Flutter', 'Stripe Checkout', 'Google Maps', 'Real-time sync', 'AI analytics', 'Auth'],
     engineering: [
@@ -78,7 +79,6 @@ export const PROJECTS: Project[] = [
       'Real-time sales leaderboards / donor dashboards',
       'QR, SMS, and social campaign distribution',
     ],
-    featured: true,
     images: [
       '/projects/fundraising/01.webp',
       '/projects/fundraising/02.webp',
@@ -94,6 +94,7 @@ export const PROJECTS: Project[] = [
     title: 'Multi-brand roadside dispatch suite',
     kicker: '03 / AUTOMOTIVE · 3 WHITE-LABEL APPS · 99.5% SOCKET UPTIME',
     heading: 'Emergency dispatch apps',
+    featured: true,
     body: 'One Flutter codebase, three white-label roadside apps — brand theming, per-brand env routing, signing, and store deploy. Phoenix Socket for live dispatch between motorist, call centre, and recovery vehicle (~99.5% uptime). Multi-flavour CI/CD cut cross-brand maintenance ~66%. Led SDK migration and SOS / GPS / membership UX overhaul.',
     tech: ['Flutter', 'Phoenix Socket', 'Multi-flavour', 'GPS', 'CI/CD'],
     engineering: [
@@ -102,7 +103,6 @@ export const PROJECTS: Project[] = [
       'Per-brand signing, bundle IDs, icons in CI/CD',
       'SOS, GPS/policy capture, digital membership',
     ],
-    featured: true,
     images: [
       '/projects/dispatch/01.webp',
       '/projects/dispatch/02.webp',
@@ -123,6 +123,7 @@ export const PROJECTS: Project[] = [
     title: 'Supply-chain compliance & recall suite',
     kicker: '04 / COMPLIANCE · 36,000+ NETWORK COMPANIES',
     heading: 'Compliance field apps',
+    featured: false,
     body: 'Relational SQLite with conflict-free offline/online sync for warehouse, farm, and inspection work. Custom compression on inspection payloads/media (~40% less transfer). Phone + industrial tablet layouts: HACCP sheets, photo evidence, audit scoring, certification expiry and recall alerts. Built for a ~36k company network.',
     tech: ['Flutter', 'SQLite', 'Offline sync', 'Payload compression', 'REST', 'ScreenUtils'],
     engineering: [
@@ -131,13 +132,13 @@ export const PROJECTS: Project[] = [
       'HACCP + photo evidence on phone and tablet',
       'Background sync for cert expiry / recalls',
     ],
-    featured: true,
   },
   {
     id: 'plates',
     title: 'Connected digital licence-plate IoT',
     kicker: '05 / AUTOMOTIVE HARDWARE · BLE IOT',
     heading: 'BLE fleet hardware app',
+    featured: false,
     body: 'Consumer and fleet apps against custom BLE digital plates — secure pairing, plate theming with aspect-ratio-aware render, registration/compliance messaging. Cloud fleet APIs for remote config, telemetry, multi-vehicle dashboards, and stolen/missing alerts.',
     tech: ['Flutter', 'BLE', 'Secure pairing', 'Fleet REST APIs', 'State management'],
     engineering: [
@@ -146,15 +147,13 @@ export const PROJECTS: Project[] = [
       'Fleet CMS: config, telemetry, alerts',
       'Consumer + fleet manager roles',
     ],
-    featured: true,
-    image: '/projects/iot.svg',
-    imageCaption: 'Pairing · theming · fleet',
   },
   {
     id: 'sensors',
     title: 'Smart-home moisture & climate monitor',
     kicker: '06 / SMART-HOME IOT · MULTI-PROPERTY',
     heading: 'Environmental sensor app',
+    featured: true,
     body: 'Android/iOS app from scratch for humidity, wall moisture, and temperature. Sensor onboarding with BLE/Wi-Fi provisioning, live charts, moisture-reduction trends, and multi-property history. Shipped and maintained v1.1 through v1.7+ (background refresh, polling, UI responsiveness).',
     tech: ['Flutter', 'BLE / Wi-Fi provisioning', 'IoT sensor API', 'Custom charts', 'Push', 'Diagnostics'],
     engineering: [
@@ -163,7 +162,6 @@ export const PROJECTS: Project[] = [
       'Multi-room / multi-building monitoring',
       'Production releases with polling/refresh tuning',
     ],
-    featured: true,
     images: [
       '/projects/sensors/01.webp',
       '/projects/sensors/02.webp',
@@ -177,6 +175,7 @@ export const PROJECTS: Project[] = [
     title: 'Native NFC read / write utility',
     kicker: '07 / HARDWARE · CORENFC',
     heading: 'NFC tag toolkit',
+    featured: true,
     body: 'Flutter ↔ CoreNFC bridge for read/write sessions, tag polling, and hardware errors. Byte-level NDEF encode/decode for URL, vCard, Wi-Fi, SMS, plain text. Tag inspect (type, UID, capacity), copy/clone, and scan/write history.',
     tech: ['Flutter', 'Swift', 'CoreNFC', 'NDEF', 'MethodChannel', 'Local storage'],
     engineering: [
@@ -185,7 +184,6 @@ export const PROJECTS: Project[] = [
       'Clone mode + UID / capacity inspection',
       'Local scan/write history',
     ],
-    featured: true,
     images: [
       '/projects/nfc/01.webp',
       '/projects/nfc/02.webp',
@@ -199,6 +197,7 @@ export const PROJECTS: Project[] = [
     title: 'Personal insights & wellness companion',
     kicker: '08 / HEALTH · ON-DEVICE INSIGHTS',
     heading: 'Personal insights app',
+    featured: false,
     body: 'Responsive UI with Canvas animations and interactive charts. Deterministic on-device calculation engines (no server round-trip for core maths), encrypted local storage, AI analysis on a daily insights dashboard, and monthly/yearly/lifetime paywalls that still work offline.',
     tech: ['Flutter', 'Canvas', 'Encrypted local storage', 'On-device calc', 'IAP'],
     engineering: [
@@ -207,13 +206,13 @@ export const PROJECTS: Project[] = [
       'Canvas charts + daily insights timeline',
       'Tiered subscription paywalls with offline mode',
     ],
-    featured: true,
   },
   {
     id: 'property',
     title: 'Property portfolio & investment app',
     kicker: '09 / FINTECH · PORTFOLIO',
     heading: 'Property investment dashboards',
+    featured: false,
     body: 'Investor dashboards for portfolio tracking and capital allocation — yields, valuation timelines, rule-based risk views. Secure API pipelines, role-based advisory access, document vault, and responsive web + mobile layouts with automated summaries.',
     tech: ['Flutter', 'REST', 'Auth / role guards', 'Financial charts', 'Document vault'],
     engineering: [
@@ -222,13 +221,13 @@ export const PROJECTS: Project[] = [
       'Secure document vault',
       'Shared layouts across web and mobile',
     ],
-    featured: true,
   },
   {
     id: 'onsite',
     title: 'On-demand service booking',
     kicker: '10 / CONSUMER · BOOKING',
     heading: 'On-demand booking app',
+    featured: false,
     body: 'Full booking funnel: location discovery, packages, custom date/time, map-pin address, live order state through technician arrival. Payment gateway + wallet + promos, FCM pushes, ratings/reviews.',
     tech: ['Flutter', 'Google Maps', 'FCM', 'Payment gateway', 'REST'],
     engineering: [
@@ -237,13 +236,13 @@ export const PROJECTS: Project[] = [
       'FCM status pushes',
       'Ratings closing the service loop',
     ],
-    featured: true,
   },
   {
     id: 'childcare',
     title: 'Childcare guardian & staff ecosystem',
     kicker: '11 / EDTECH · 4 APPS + KIOSK',
     heading: 'Early-years platform',
+    featured: true,
     body: 'Modules across a four-app guardian/staff ecosystem (Android + iOS) plus tablet kiosk. Multi-centre / multi-family switching, RBAC, dynamic enrolment. Child activity feeds with media, observations, medication logs. Kiosk attendance with kiosk-mode lock; digital invoices/payments (~50% faster checkout).',
     tech: ['Native Android', 'Flutter', 'RBAC', 'Kiosk lock', 'Payments', 'Media feeds'],
     engineering: [
@@ -252,7 +251,6 @@ export const PROJECTS: Project[] = [
       'Activity feeds, observations, medication logs',
       'Kiosk attendance lock + parent payments',
     ],
-    featured: true,
     images: [
       '/projects/childcare/guardian_01.webp',
       '/projects/childcare/guardian_02.webp',
@@ -275,6 +273,7 @@ export const PROJECTS: Project[] = [
     title: 'Visitor badge & permit printing',
     kicker: '12 / ENTERPRISE · THERMAL PRINT',
     heading: 'Badge printing & site access',
+    featured: false,
     body: 'Hardware bridges for permit/visitor badges over Bluetooth and LAN/WAN thermal printers. Per-site induction questionnaires, offline photo + signature capture, contractor sign-in/out, work-order checks, multi-site access control.',
     tech: ['Native Android', 'Bluetooth / BLE', 'LAN printer SDKs', 'Camera', 'Signature canvas', 'REST'],
     engineering: [
@@ -283,14 +282,13 @@ export const PROJECTS: Project[] = [
       'Offline photo and signature capture',
       'Multi-site contractor access control',
     ],
-    featured: true,
   },
   {
     id: 'transit',
-    featured: false,
     title: 'Enterprise transit operations',
     kicker: '13 / TRANSPORT · GPS · DRIVER TABLET',
     heading: 'Fleet GPS & driver tablet',
+    featured: false,
     body: 'Commuter Android/iOS apps plus onboard Android driver tablet. GPS polling with map-marker interpolation, route polylines, stop markers, detour/delay pushes, boarding/alighting counts, driver–vehicle assignment, live dispatch sync for campus / enterprise transit.',
     tech: ['Android Native', 'iOS', 'Google Maps SDK', 'GPS telemetry', 'Pub/sub', 'Push', 'REST'],
     engineering: [
@@ -305,6 +303,7 @@ export const PROJECTS: Project[] = [
     title: 'Government pension tablet system',
     kicker: '14 / GOVTECH · OFFLINE TABLET',
     heading: 'Pension disbursement tablet',
+    featured: false,
     body: 'Offline-first encrypted local DB for branch payouts. Tamper-resistant transactions with audit logs. National ID barcode/OCR verification on the spot. Daily batch sync to treasury: paid, pending, raised-query, balances.',
     tech: ['Android tablet', 'Encrypted SQLite', 'Barcode / OCR', 'Batch sync'],
     engineering: [
@@ -319,6 +318,7 @@ export const PROJECTS: Project[] = [
     title: 'Courier driver & route app',
     kicker: '15 / LOGISTICS · LAST MILE',
     heading: 'Parcel driver operations',
+    featured: false,
     body: 'Live driver map with multi-pickup / multi-drop via Directions + waypoints. Camera QR against manifests, real-time delivery status, earnings ledger / payouts, KYC onboarding, online/offline shift toggle.',
     tech: ['Android', 'iOS', 'Google Maps', 'Directions API', 'QR camera', 'GPS'],
     engineering: [
@@ -333,6 +333,7 @@ export const PROJECTS: Project[] = [
     title: 'Warehouse PDA & field POD',
     kicker: '16 / LOGISTICS · PDA HARDWARE',
     heading: 'PDA scanning & POD suite',
+    featured: false,
     body: 'Two Android clients: industrial PDA warehouse app and field POD. Laser barcode + document-edge capture, image compression / multipart upload, thermal docket stickers, DRS/PRQ workflows, pincode serviceability.',
     tech: ['Android Native', 'PDA SDK', 'Thermal printer', 'Image compression', 'REST'],
     engineering: [
@@ -347,6 +348,7 @@ export const PROJECTS: Project[] = [
     title: 'Freight tracking & POD',
     kicker: '17 / LOGISTICS · FIELD AGENTS',
     heading: 'Freight tracking & POD',
+    featured: false,
     body: 'Replaced paper freight tracking with shipment status, pincode serviceability, transit lookup, background POD image upload with client validation, portable thermal stickers for pickup agents, dispatch workflows.',
     tech: ['Android Native', 'Barcode / docs', 'Thermal printer', 'REST'],
     engineering: [
@@ -361,6 +363,7 @@ export const PROJECTS: Project[] = [
     title: 'Live streaming & virtual currency',
     kicker: '18 / MEDIA · HLS / RTMP · IAP',
     heading: 'Live event streaming client',
+    featured: false,
     body: 'Event subscription flows, low-latency HLS/RTMP player with overlays and share. Virtual currency via StoreKit + Play Billing verification. Real-time fan Q&A and comments on live / upcoming events.',
     tech: ['Flutter', 'Native bridges', 'HLS / RTMP', 'StoreKit', 'Play Billing', 'Realtime comments'],
     engineering: [
@@ -375,6 +378,7 @@ export const PROJECTS: Project[] = [
     title: 'Offline trick-taking card game',
     kicker: '19 / GAMING · HEURISTIC AI',
     heading: 'Offline card game',
+    featured: false,
     body: 'Deterministic state machine for bidding, trump selection, and tricks. Offline heuristic AI for three computer opponents (hand strength, trump, partner play). Landscape table with card fan / 60fps sprites and local match history.',
     tech: ['Cocos2d', 'Heuristic AI', 'Sprite animation', 'Local persistence'],
     engineering: [
@@ -389,6 +393,7 @@ export const PROJECTS: Project[] = [
     title: 'Trades booking marketplace',
     kicker: '20 / MARKETPLACE · FLUTTERFLOW',
     heading: 'Trades booking marketplace',
+    featured: false,
     body: 'Documented DB schema and data-flow diagrams for client / FE / BE. CustomPainter / Canvas progress painters where stock widgets fell short. FlutterFlow screens wired to custom Dart business logic for quote → booking style flows.',
     tech: ['FlutterFlow', 'Flutter', 'CustomPainter', 'Canvas', 'Schema design'],
     engineering: [
@@ -402,6 +407,7 @@ export const PROJECTS: Project[] = [
     title: 'Shift calendar & pay tracker',
     kicker: '21 / PRODUCTIVITY · CALENDAR',
     heading: 'Work shift calendar',
+    featured: true,
     body: 'Calendar grids with CustomPainter + custom gesture hit-testing for fast entry. Month/week scroll without lag. Analytics for duration, rates, overtime multipliers, projected vs actual pay. Cloud sync and colour-coded templates.',
     tech: ['Flutter', 'CustomPainter', 'Hit-testing', 'Charts', 'Cloud sync'],
     engineering: [
@@ -425,6 +431,7 @@ export const PROJECTS: Project[] = [
     title: 'Digital ledger & cashbook',
     kicker: '22 / FINTECH · LEDGER',
     heading: 'Credit & expense ledger',
+    featured: true,
     body: 'Running-balance engine over large entry sets. Multi-customer credit/debit books with per-customer statements. One-tap PDF statements, WhatsApp/SMS payment reminders, local security + cloud backup.',
     tech: ['Flutter', 'SQLite', 'PDF generator', 'Share', 'Backup'],
     engineering: [
@@ -448,6 +455,7 @@ export const PROJECTS: Project[] = [
     title: 'Invoice & estimate maker (iOS)',
     kicker: '23 / PRODUCTIVITY · PDF · STOREKIT',
     heading: 'Invoice & estimate studio',
+    featured: true,
     body: 'Modular invoices/estimates with templates, logos, signatures. Custom PDF engine for tax, discount, shipping, multi-currency. Encrypted vault with biometric/PIN. Swift MethodChannel for StoreKit subscriptions.',
     tech: ['Flutter', 'Custom PDF', 'Encryption', 'Swift MethodChannel', 'StoreKit'],
     engineering: [
@@ -472,6 +480,7 @@ export const PROJECTS: Project[] = [
     title: 'On-device document & image suite',
     kicker: '25 / PRODUCTIVITY · 4-APP SUITE',
     heading: 'Document utility suite',
+    featured: true,
     body: 'Four iOS utilities on a shared native module layer — all on-device, no upload. Isolates for compression / high-DPI PDF raster so UI stays responsive. Shared PDFKit/CoreGraphics bridges, Share Sheet, StoreKit. Screenshots here are from the PDF→image converter in that suite.',
     tech: ['Flutter', 'PDFKit', 'CoreGraphics', 'Isolates', 'Share Sheet', 'StoreKit'],
     engineering: [

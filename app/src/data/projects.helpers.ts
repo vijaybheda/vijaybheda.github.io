@@ -7,8 +7,14 @@ export function projectImages(project: Project): string[] {
   return []
 }
 
-export const FEATURED_COUNT = 13
+/** Real store / device screenshots only — SVG placeholders do not count. */
+export function hasProjectScreenshots(project: Project): boolean {
+  return projectImages(project).some((src) => !src.toLowerCase().endsWith('.svg'))
+}
 
-export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured === true).slice(0, FEATURED_COUNT)
+/** Featured work = projects with real screenshots. Everything else → Also shipped. */
+export const FEATURED_PROJECTS = PROJECTS.filter(hasProjectScreenshots)
 
-export const MORE_PROJECTS = PROJECTS.filter((p) => p.featured !== true)
+export const FEATURED_COUNT = FEATURED_PROJECTS.length
+
+export const MORE_PROJECTS = PROJECTS.filter((p) => !hasProjectScreenshots(p))

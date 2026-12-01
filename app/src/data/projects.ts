@@ -3,4 +3,10 @@
  */
 export type { Project } from './projects.public'
 export { PROJECTS } from './projects.public'
-export { FEATURED_COUNT, FEATURED_PROJECTS, MORE_PROJECTS, projectImages } from './projects.helpers'
+export {
+  FEATURED_COUNT,
+  FEATURED_PROJECTS,
+  MORE_PROJECTS,
+  hasProjectScreenshots,
+  projectImages,
+} from './projects.helpers'
