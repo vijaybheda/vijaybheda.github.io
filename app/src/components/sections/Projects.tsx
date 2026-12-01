@@ -6,6 +6,7 @@ import {
   MORE_PROJECTS,
   projectImages,
 } from '../../data/projects'
+import { LINKS } from '../../lib/links'
 import { useLenisScroll } from '../../lib/lenis'
 import { easeOut } from '../../lib/motion'
 import { sound } from '../../lib/sound'
@@ -97,8 +98,9 @@ export function Projects() {
               <SectionKicker>Selected builds · 35+ shipped apps</SectionKicker>
               <SectionTitle className="mt-4 text-4xl sm:text-5xl">Featured work.</SectionTitle>
               <p className={`text-body mt-3 max-w-xl ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
-                Scroll to move through twelve builds. Client work stays sector-only under NDA.
+                Scroll to move through twelve builds.
               </p>
+              <ProjectsPrivacyNote isDark={isDark} className="mt-3 max-w-xl" />
             </div>
             <p className="font-mono text-[11px] tracking-widest opacity-60">
               {String(displayIndex + 1).padStart(2, '0')} / {String(FEATURED_COUNT).padStart(2, '0')} · SCROLL
@@ -152,6 +154,7 @@ export function Projects() {
                       </li>
                     ))}
                   </ul>
+                  <ProjectsPrivacyNote isDark={isDark} className="mt-6" compact />
                 </motion.div>
               </motion.div>
             </AnimatePresence>
@@ -190,6 +193,7 @@ function ProjectsReduced({
     <section id="projects" className={`border-t px-6 py-24 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
       <SectionKicker>Selected builds</SectionKicker>
       <SectionTitle className="mt-4 text-4xl sm:text-5xl">Featured work.</SectionTitle>
+      <ProjectsPrivacyNote isDark={isDark} className="mt-4 max-w-2xl" />
       <div className="mt-6">
         <ScrollIndicator count={FEATURED_COUNT} active={activeIndex} onSelect={onSelect} isDark={isDark} />
       </div>
@@ -205,12 +209,54 @@ function ProjectsReduced({
   )
 }
 
+function ProjectsPrivacyNote({
+  isDark,
+  className = '',
+  compact = false,
+}: {
+  isDark: boolean
+  className?: string
+  compact?: boolean
+}) {
+  const book = (
+    <a
+      href={LINKS.calendly}
+      target="_blank"
+      rel="noopener noreferrer"
+      onMouseEnter={() => sound.playHover()}
+      onClick={() => sound.playClick()}
+      className={`font-semibold underline decoration-[#B5FF66] underline-offset-4 transition hover:opacity-80 ${
+        isDark ? 'text-[#B5FF66]' : 'text-emerald-700'
+      }`}
+    >
+      book a meeting
+    </a>
+  )
+
+  if (compact) {
+    return (
+      <p className={`text-body text-xs ${isDark ? 'text-neutral-500' : 'text-neutral-500'} ${className}`}>
+        Want more detail? {book} — I share proof of experience on the call.
+      </p>
+    )
+  }
+
+  return (
+    <p className={`text-body text-sm leading-relaxed ${isDark ? 'text-neutral-400' : 'text-neutral-600'} ${className}`}>
+      These builds come from service-based client work, so I list them by{' '}
+      <strong className={isDark ? 'text-neutral-200' : 'text-neutral-800'}>sector and outcomes</strong> only.
+      For more details, {book} and ask questions — proof of experience and development can be shared during the call.
+    </p>
+  )
+}
+
 function MoreProjectsIndex({ isDark, onPick }: { isDark: boolean; onPick?: (id: string) => void }) {
   if (MORE_PROJECTS.length === 0) return null
   return (
     <div className={`border-t px-6 py-16 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
       <SectionKicker>More builds</SectionKicker>
       <SectionTitle className="mt-3 text-2xl sm:text-3xl">Also shipped.</SectionTitle>
+      <ProjectsPrivacyNote isDark={isDark} className="mt-4 max-w-2xl" />
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {MORE_PROJECTS.map((item) => (
           <li key={item.id}>
