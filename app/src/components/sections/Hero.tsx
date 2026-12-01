@@ -27,8 +27,8 @@ export function Hero({ introDone }: Props) {
         className="pointer-events-none absolute inset-0 opacity-40"
         style={{
           backgroundImage: isDark
-            ? 'radial-gradient(ellipse at 20% 10%, rgba(197,255,0,0.08), transparent 40%), radial-gradient(ellipse at 80% 60%, rgba(16,185,129,0.08), transparent 45%)'
-            : 'radial-gradient(ellipse at 15% 0%, rgba(5,150,105,0.12), transparent 35%), radial-gradient(ellipse at 85% 70%, rgba(197,255,0,0.18), transparent 40%)',
+            ? 'radial-gradient(ellipse at 20% 10%, rgba(181,255,102,0.08), transparent 40%), radial-gradient(ellipse at 80% 60%, rgba(16,185,129,0.08), transparent 45%)'
+            : 'radial-gradient(ellipse at 15% 0%, rgba(5,150,105,0.12), transparent 35%), radial-gradient(ellipse at 85% 70%, rgba(181,255,102,0.18), transparent 40%)',
         }}
       />
 
@@ -50,7 +50,7 @@ export function Hero({ introDone }: Props) {
         <LineReveal delay={STAGGER * 3} active={animateIn}>
           <RotatingWord
             paused={!animateIn}
-            className={isDark ? 'text-[#c5ff00]' : 'text-emerald-600'}
+            className={isDark ? 'text-[#B5FF66]' : 'text-emerald-600'}
           />{' '}
           mobile apps.
         </LineReveal>
@@ -145,7 +145,7 @@ export function Hero({ introDone }: Props) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => sound.playClick()}
-          className="hover-lift items-center gap-2 rounded-full border border-[#c5ff00] bg-[#c5ff00] px-5 py-2.5 font-bold text-black shadow-[0_0_18px_rgba(197,255,0,0.22)]"
+          className="hover-lift items-center gap-2 rounded-full border border-[#B5FF66] bg-[#B5FF66] px-5 py-2.5 font-bold text-black shadow-[0_0_18px_rgba(181,255,102,0.22)]"
         >
           <FileText className="h-3.5 w-3.5" />
           PDF CV

@@ -58,14 +58,14 @@ export function Story() {
                 transition={{ type: 'spring', stiffness: 360, damping: 28 }}
                 className={`hover-lift rounded-2xl border p-6 ${
                   isDark
-                    ? 'border-white/10 bg-white/[0.03] hover:border-[#c5ff00]/50'
+                    ? 'border-white/10 bg-white/[0.03] hover:border-[#B5FF66]/50'
                     : 'border-black/10 bg-white/60 hover:border-emerald-600/40'
                 }`}
               >
                 <p className="text-kicker !text-[10px] !normal-case">{step.kicker}</p>
                 <CardTitle className="mt-4 text-2xl">
                   {step.title}
-                  <span className="text-emerald-600 dark:text-[#c5ff00]">.</span>
+                  <span className="text-emerald-600 dark:text-[#B5FF66]">.</span>
                 </CardTitle>
                 <CardBody className={`mt-3 text-sm ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>{step.body}</CardBody>
               </motion.article>

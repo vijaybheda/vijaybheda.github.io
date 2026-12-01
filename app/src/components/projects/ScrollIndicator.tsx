@@ -9,7 +9,7 @@ type Props = {
 export function ScrollIndicator({ count, active, onSelect, size = 'md', isDark = false }: Props) {
   const dot = size === 'sm' ? 'h-1.5 w-1.5' : 'h-2 w-2'
   const pill = size === 'sm' ? 'h-1.5 w-6' : 'h-2 w-8'
-  const activeColor = isDark ? 'bg-[#c5ff00]' : 'bg-emerald-600'
+  const activeColor = isDark ? 'bg-[#B5FF66]' : 'bg-emerald-600'
   const idleColor = isDark ? 'bg-white/25' : 'bg-black/20'
 
   return (

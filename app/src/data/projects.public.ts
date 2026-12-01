@@ -209,11 +209,16 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'trades',
-    title: 'Trades & booking marketplace',
-    kicker: '20 / MARKETPLACE · QUOTES',
-    heading: 'Custom services marketplace',
-    body: 'Quote requests, job scheduling, in-app messaging patterns, and review flows for skilled trades matching consumers to providers.',
-    tech: ['Flutter', 'Marketplace', 'Chat patterns', 'Maps', 'Payments'],
+    title: 'LevelOut — trades & booking marketplace',
+    kicker: '20 / MARKETPLACE · FLUTTERFLOW',
+    heading: 'LevelOut marketplace',
+    body: 'Quote requests, job scheduling, messaging, and review flows for skilled trades — built in FlutterFlow with production Flutter customisations where the product needed more than the visual builder.',
+    tech: ['FlutterFlow', 'Flutter', 'Marketplace', 'Maps', 'Payments'],
+    engineering: [
+      'FlutterFlow-first delivery with custom Flutter modules',
+      'Quote-to-booking marketplace flows',
+      'Maps and messaging patterns',
+    ],
   },
   {
     id: 'shift',

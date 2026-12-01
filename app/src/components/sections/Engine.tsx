@@ -93,7 +93,7 @@ export function Engine() {
                 transition={{ type: 'spring', stiffness: 400, damping: 28 }}
                 className={`hover-row rounded-xl border px-4 py-3 text-left font-mono text-[11px] tracking-wide ${
                   on
-                    ? 'border-[#c5ff00] bg-white text-[#0d0d0d]'
+                    ? 'border-[#B5FF66] bg-white text-[#0d0d0d]'
                     : isDark
                       ? 'border-white/10 bg-white/5 text-neutral-400 hover:border-white/25'
                       : 'border-black/10 bg-white/70 text-neutral-600 hover:border-black/25'
@@ -122,7 +122,7 @@ export function Engine() {
                   <li
                     key={title}
                     className={`hover-lift rounded-xl border p-4 ${
-                      isDark ? 'border-white/10 hover:border-[#c5ff00]/40' : 'border-black/10 hover:border-emerald-600/40'
+                      isDark ? 'border-white/10 hover:border-[#B5FF66]/40' : 'border-black/10 hover:border-emerald-600/40'
                     }`}
                   >
                     <strong className="block text-sm">{title}</strong>

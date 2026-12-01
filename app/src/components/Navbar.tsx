@@ -63,7 +63,7 @@ export function Navbar({ activeSection }: { activeSection: string }) {
             }`}
           >
             Vijay
-            <span className={isDark ? 'text-[#c5ff00]' : 'text-emerald-600'}>.</span>
+            <span className={isDark ? 'text-[#B5FF66]' : 'text-emerald-600'}>.</span>
           </span>
         </a>
 
@@ -79,7 +79,7 @@ export function Navbar({ activeSection }: { activeSection: string }) {
                 className={`nav-link relative flex items-center gap-1.5 py-1 uppercase ${
                   active
                     ? isDark
-                      ? 'font-bold text-[#c5ff00]'
+                      ? 'font-bold text-[#B5FF66]'
                       : 'font-bold text-black'
                     : isDark
                       ? 'text-neutral-400 hover:text-white'
@@ -88,7 +88,7 @@ export function Navbar({ activeSection }: { activeSection: string }) {
               >
                 {active && (
                   <span
-                    className={`h-1.5 w-1.5 animate-pulse rounded-full ${isDark ? 'bg-[#c5ff00]' : 'bg-black'}`}
+                    className={`h-1.5 w-1.5 animate-pulse rounded-full ${isDark ? 'bg-[#B5FF66]' : 'bg-black'}`}
                   />
                 )}
                 <span>{item.label}</span>
@@ -114,7 +114,7 @@ export function Navbar({ activeSection }: { activeSection: string }) {
             <motion.div
               layout
               transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-              className={`absolute top-1 h-5 w-5 rounded-full ${isDark ? 'right-1 bg-[#c5ff00]' : 'left-1 bg-white'}`}
+              className={`absolute top-1 h-5 w-5 rounded-full ${isDark ? 'right-1 bg-[#B5FF66]' : 'left-1 bg-white'}`}
             />
             <span className={`z-10 pl-1.5 font-mono text-[9px] font-bold transition-colors ${isDark ? 'text-neutral-400' : 'opacity-0'}`}>
               LIGHT
@@ -137,8 +137,8 @@ export function Navbar({ activeSection }: { activeSection: string }) {
           >
             {soundOn ? (
               <>
-                <Volume2 className={`h-3.5 w-3.5 ${isDark ? 'text-[#c5ff00]' : 'text-black'}`} />
-                <span className={isDark ? 'font-bold text-[#c5ff00]' : 'font-bold text-black'}>SOUND ON</span>
+                <Volume2 className={`h-3.5 w-3.5 ${isDark ? 'text-[#B5FF66]' : 'text-black'}`} />
+                <span className={isDark ? 'font-bold text-[#B5FF66]' : 'font-bold text-black'}>SOUND ON</span>
               </>
             ) : (
               <>
@@ -167,7 +167,7 @@ export function Navbar({ activeSection }: { activeSection: string }) {
             as="a"
             href="#contact"
             onClick={() => sound.playClick()}
-            className="hover-lift cursor-pointer items-center gap-1.5 rounded-full border border-[#c5ff00] bg-[#c5ff00] px-5 py-2 font-mono text-xs font-bold tracking-wider text-black shadow-[0_0_15px_rgba(197,255,0,0.2)]"
+            className="hover-lift cursor-pointer items-center gap-1.5 rounded-full border border-[#B5FF66] bg-[#B5FF66] px-5 py-2 font-mono text-xs font-bold tracking-wider text-black shadow-[0_0_15px_rgba(181,255,102,0.2)]"
           >
             <span>GET IN TOUCH</span>
             <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />

@@ -37,7 +37,7 @@ export function Contact() {
   }
 
   const linkClass = `hover-row group inline-flex w-fit items-center gap-2 ${
-    isDark ? 'hover:text-[#c5ff00]' : 'hover:text-emerald-700'
+    isDark ? 'hover:text-[#B5FF66]' : 'hover:text-emerald-700'
   }`
 
   return (
@@ -87,22 +87,25 @@ export function Contact() {
             <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
           </a>
           <a
-            href={`tel:${LINKS.phoneTel}`}
+            href={LINKS.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
             onMouseEnter={() => sound.playHover()}
             onClick={() => sound.playClick()}
             className={linkClass}
           >
-            {LINKS.phoneDisplay}
+            WHATSAPP {LINKS.whatsappLabel}
+            <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
           </a>
           <button
             type="button"
             onMouseEnter={() => sound.playHover()}
             onClick={copyEmail}
             className="hover-row w-fit text-left font-bold"
+            aria-label="Copy email address to clipboard"
           >
             {copied ? 'COPIED ✓' : 'COPY EMAIL'}
           </button>
-          <p className="text-xs opacity-50">Dispatches to {LINKS.email}</p>
         </div>
 
         <form onSubmit={onSubmit} className="grid gap-4">
@@ -112,7 +115,7 @@ export function Contact() {
               name="name"
               required
               placeholder="Alex Rivera"
-              className={`rounded-xl border px-4 py-3 font-sans text-sm outline-none transition focus:border-[#c5ff00] ${
+              className={`rounded-xl border px-4 py-3 font-sans text-sm outline-none transition focus:border-[#B5FF66] ${
                 isDark ? 'border-white/15 bg-white/5' : 'border-black/15 bg-white'
               }`}
             />
@@ -124,7 +127,7 @@ export function Contact() {
               type="email"
               required
               placeholder="alex@company.com"
-              className={`rounded-xl border px-4 py-3 font-sans text-sm outline-none transition focus:border-[#c5ff00] ${
+              className={`rounded-xl border px-4 py-3 font-sans text-sm outline-none transition focus:border-[#B5FF66] ${
                 isDark ? 'border-white/15 bg-white/5' : 'border-black/15 bg-white'
               }`}
             />
@@ -136,7 +139,7 @@ export function Contact() {
               required
               rows={5}
               placeholder="We need a senior Flutter / native mobile engineer for…"
-              className={`rounded-xl border px-4 py-3 font-sans text-sm outline-none transition focus:border-[#c5ff00] ${
+              className={`rounded-xl border px-4 py-3 font-sans text-sm outline-none transition focus:border-[#B5FF66] ${
                 isDark ? 'border-white/15 bg-white/5' : 'border-black/15 bg-white'
               }`}
             />
@@ -144,7 +147,7 @@ export function Contact() {
           <Magnetic
             as="button"
             type="submit"
-            className="hover-lift w-fit items-center gap-2 rounded-full border border-[#c5ff00] bg-[#c5ff00] px-6 py-3 font-mono text-xs font-bold tracking-wider text-black"
+            className="hover-lift w-fit items-center gap-2 rounded-full border border-[#B5FF66] bg-[#B5FF66] px-6 py-3 font-mono text-xs font-bold tracking-wider text-black"
           >
             SEND TRANSMISSION
             <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />

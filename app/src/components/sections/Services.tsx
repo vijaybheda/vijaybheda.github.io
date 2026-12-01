@@ -27,7 +27,7 @@ export function Services() {
               transition={{ type: 'spring', stiffness: 360, damping: 28 }}
               className={`hover-lift rounded-2xl border p-6 ${
                 isDark
-                  ? 'border-white/10 bg-white/[0.03] hover:border-[#c5ff00]/70'
+                  ? 'border-white/10 bg-white/[0.03] hover:border-[#B5FF66]/70'
                   : 'border-black/10 bg-white/70 hover:border-emerald-600/50'
               }`}
             >
@@ -59,7 +59,7 @@ export function Services() {
               <CardTitle className="hover-row-title mt-1 text-base">{item.title}</CardTitle>
               <CardBody className={`mt-1 text-sm ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>{item.body}</CardBody>
             </div>
-            <span className="shrink-0 rounded-full bg-[#c5ff00]/80 px-2 py-1 font-mono text-[10px] font-bold text-black">
+            <span className="shrink-0 rounded-full bg-[#B5FF66]/80 px-2 py-1 font-mono text-[10px] font-bold text-black">
               {item.tag}
             </span>
           </motion.li>

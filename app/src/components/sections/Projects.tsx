@@ -88,7 +88,7 @@ export function Projects() {
           </MarqueeBand>
 
           <motion.div
-            className={`pointer-events-none absolute inset-x-0 bottom-0 z-0 h-1 origin-left ${isDark ? 'bg-[#c5ff00]/40' : 'bg-emerald-600/30'}`}
+            className={`pointer-events-none absolute inset-x-0 bottom-0 z-0 h-1 origin-left ${isDark ? 'bg-[#B5FF66]/40' : 'bg-emerald-600/30'}`}
             style={{ scaleX: scrollYProgress }}
           />
 
@@ -134,7 +134,7 @@ export function Projects() {
                     {displayProject.body}
                   </p>
                   {displayProject.engineering && displayProject.engineering.length > 0 && (
-                    <ul className="mt-5 space-y-2 border-l-2 border-[#c5ff00]/60 pl-4">
+                    <ul className="mt-5 space-y-2 border-l-2 border-[#B5FF66]/60 pl-4">
                       {displayProject.engineering.map((line) => (
                         <li key={line} className={`text-body text-sm ${isDark ? 'text-neutral-300' : 'text-neutral-600'}`}>
                           {line}

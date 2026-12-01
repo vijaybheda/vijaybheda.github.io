@@ -8,7 +8,7 @@
   --font-display: "Instrument Serif", ui-serif, "Iowan Old Style", Georgia, serif;
   --color-canvas: #f6f6f3;
   --color-ink: #0d0d0d;
-  --color-accent: #c5ff00;
+  --color-accent: #B5FF66;
   --color-canvas-dark: #080808;
 }
 
@@ -71,7 +71,7 @@ html {
 }
 
 html.dark {
-  scrollbar-color: rgba(197, 255, 0, 0.35) transparent;
+  scrollbar-color: rgba(181, 255, 102, 0.35) transparent;
 }
 
 body {
@@ -97,7 +97,7 @@ html.dark body {
 }
 
 ::selection {
-  background: #c5ff00;
+  background: #B5FF66;
   color: #000;
 }
 
@@ -128,8 +128,8 @@ html.dark body {
   }
 
   .hover-fill:hover {
-    background: #c5ff00;
-    border-color: #c5ff00;
+    background: #B5FF66;
+    border-color: #B5FF66;
     color: #0d0d0d;
   }
 
@@ -165,7 +165,7 @@ html.dark body {
 
   .dark .hover-row:hover .hover-row-title,
   html.dark .hover-row:hover .hover-row-title {
-    color: #c5ff00;
+    color: #B5FF66;
   }
 
   .nav-link {

@@ -2,9 +2,9 @@
 
 **Senior Software Engineer** — Flutter & native mobile · Gandhinagar, Gujarat, India
 
-[![Portfolio](https://img.shields.io/badge/portfolio-vijaybheda.github.io-0d0d0d?style=flat&labelColor=c5ff00&color=0d0d0d)](https://vijaybheda.github.io/)
+[![Portfolio](https://img.shields.io/badge/portfolio-vijaybheda.github.io-0d0d0d?style=flat&labelColor=B5FF66&color=0d0d0d)](https://vijaybheda.github.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-vijaybheda-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/vijaybheda)
-[![Email](https://img.shields.io/badge/email-bhedavijay489%40gmail.com-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:bhedavijay489@gmail.com)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-%40vijay__bheda-25D366?style=flat&logo=whatsapp&logoColor=white)](https://wa.me/vijay_bheda)
 [![CV](https://img.shields.io/badge/CV-PDF-111111?style=flat&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1m61kLuEY6p8x8-67LCK29c6NgX-5Nfh4/view?usp=sharing)
 
 I build production Flutter and native mobile apps — **7+ years**, **35+ shipped applications**, and work that reaches **100k+ daily users**. I’m strongest where the product touches real hardware: **BLE, NFC, thermal printers, and industrial scanners** via MethodChannel / EventChannel bridges when no vendor SDK exists.
@@ -24,9 +24,9 @@ I build production Flutter and native mobile apps — **7+ years**, **35+ shippe
 
 - **Live site:** https://vijaybheda.github.io/  
 - **GitHub:** https://github.com/vijaybheda  
-- **Stack:** Flutter, Dart, BLoC/VGV, Kotlin, Swift, Firebase, SQLite, BLE/NFC, Fastlane, Shorebird  
+- **Stack:** Flutter, Dart, FlutterFlow, BLoC/VGV, Kotlin, Swift, Firebase, SQLite, BLE/NFC, Fastlane, Shorebird  
 
-Client work on the site is described by **sector and outcomes** only (NDA). To collaborate: **bhedavijay489@gmail.com** · **+91 75672 73674**
+Client work on the site is described by **sector and outcomes** only (NDA). To collaborate: [WhatsApp @vijay_bheda](https://wa.me/vijay_bheda) · use **Copy email** on the site (address is not shown in the UI).
 
 ## Repo layout
 

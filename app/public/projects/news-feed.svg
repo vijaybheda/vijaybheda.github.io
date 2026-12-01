@@ -10,11 +10,11 @@
   <circle cx="195" cy="48" r="6" fill="#2a3344"/>
   <text x="36" y="92" fill="#9aa4b2" font-family="ui-sans-serif,system-ui" font-size="14">NEWS</text>
   <text x="36" y="128" fill="#f4f6f8" font-family="ui-sans-serif,system-ui" font-size="28" font-weight="700">Market Desk</text>
-  <rect x="28" y="150" width="314" height="160" rx="24" fill="#c5ff00" fill-opacity="0.22"/>
-  <rect x="48" y="178" width="180" height="18" rx="9" fill="#c5ff00" fill-opacity="0.9"/>
+  <rect x="28" y="150" width="314" height="160" rx="24" fill="#B5FF66" fill-opacity="0.22"/>
+  <rect x="48" y="178" width="180" height="18" rx="9" fill="#B5FF66" fill-opacity="0.9"/>
   <rect x="48" y="210" width="240" height="12" rx="6" fill="#ffffff" fill-opacity="0.35"/>
   <rect x="48" y="234" width="200" height="12" rx="6" fill="#ffffff" fill-opacity="0.22"/>
   <rect x="28" y="120" width="220" height="36" rx="10" fill="#ffffff" fill-opacity="0.92"/><rect x="28" y="174" width="180" height="36" rx="10" fill="#ffffff" fill-opacity="0.92"/><rect x="28" y="228" width="220" height="36" rx="10" fill="#ffffff" fill-opacity="0.92"/><rect x="28" y="282" width="180" height="36" rx="10" fill="#ffffff" fill-opacity="0.92"/><rect x="28" y="336" width="220" height="36" rx="10" fill="#ffffff" fill-opacity="0.92"/>
-  <rect x="28" y="400" width="60" height="22" rx="11" fill="#c5ff00" fill-opacity="0.85"/><rect x="98" y="400" width="60" height="22" rx="11" fill="#c5ff00" fill-opacity="0.85"/><rect x="168" y="400" width="60" height="22" rx="11" fill="#c5ff00" fill-opacity="0.85"/>
+  <rect x="28" y="400" width="60" height="22" rx="11" fill="#B5FF66" fill-opacity="0.85"/><rect x="98" y="400" width="60" height="22" rx="11" fill="#B5FF66" fill-opacity="0.85"/><rect x="168" y="400" width="60" height="22" rx="11" fill="#B5FF66" fill-opacity="0.85"/>
   <text x="36" y="780" fill="#6b7687" font-family="ui-monospace,monospace" font-size="12">Realtime feeds · subscriptions</text>
 </svg>

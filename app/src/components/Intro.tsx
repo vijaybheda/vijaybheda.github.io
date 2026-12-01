@@ -39,7 +39,7 @@ export function Intro({ onComplete }: { onComplete: () => void }) {
             <svg className="absolute inset-0 h-full w-full" viewBox="0 0 200 200" fill="none">
               <motion.path
                 d="M100,20 C115,20 120,40 135,45 C150,50 165,40 175,55 C185,70 175,85 180,100 C185,115 170,130 165,145 C160,160 145,165 135,175 C125,185 110,175 100,180 C90,175 75,185 65,175 C55,165 40,160 35,145 C30,130 15,115 20,100 C25,85 15,70 25,55 C35,40 50,50 65,45 C80,40 85,20 100,20 Z"
-                stroke={isDark ? '#c5ff00' : '#059669'}
+                stroke={isDark ? '#B5FF66' : '#059669'}
                 strokeWidth="1.2"
                 initial={{ pathLength: 0, opacity: 0.3 }}
                 animate={{ pathLength: 1, opacity: 1 }}
@@ -52,7 +52,7 @@ export function Intro({ onComplete }: { onComplete: () => void }) {
                 animate={{ y: 0 }}
                 transition={{ delay: 0.12, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               >
-                Vijay<span className={isDark ? 'text-[#c5ff00]' : 'text-emerald-600'}>.</span>
+                Vijay<span className={isDark ? 'text-[#B5FF66]' : 'text-emerald-600'}>.</span>
               </motion.p>
             </div>
             <div className="mt-3 overflow-hidden font-mono text-[10px] tracking-widest opacity-60">

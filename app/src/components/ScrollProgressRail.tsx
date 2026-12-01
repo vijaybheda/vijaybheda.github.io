@@ -16,7 +16,7 @@ export function ScrollProgressRail() {
     >
       <div
         className={`absolute left-0 right-0 h-6 rounded-full transition-[top] duration-150 ease-out ${
-          isDark ? 'bg-[#c5ff00]' : 'bg-emerald-600'
+          isDark ? 'bg-[#B5FF66]' : 'bg-emerald-600'
         }`}
         style={{ top: `${top}px` }}
       />

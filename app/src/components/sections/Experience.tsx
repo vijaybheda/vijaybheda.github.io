@@ -54,7 +54,7 @@ export function Experience() {
                 transition={{ type: 'spring', stiffness: 360, damping: 28 }}
                 className={`hover-lift rounded-2xl border p-6 ${
                   isDark
-                    ? 'border-white/10 bg-white/[0.03] hover:border-[#c5ff00]/45'
+                    ? 'border-white/10 bg-white/[0.03] hover:border-[#B5FF66]/45'
                     : 'border-black/10 bg-white/70 hover:border-emerald-600/35'
                 }`}
               >
@@ -67,7 +67,7 @@ export function Experience() {
                   onMouseEnter={() => sound.playHover()}
                   onClick={() => sound.playClick()}
                   className={`mt-1 inline-flex items-center gap-1 font-mono text-xs ${
-                    isDark ? 'text-[#c5ff00]' : 'text-emerald-700'
+                    isDark ? 'text-[#B5FF66]' : 'text-emerald-700'
                   }`}
                 >
                   {role.org} <span aria-hidden className="hover-arrow inline-block">↗</span>

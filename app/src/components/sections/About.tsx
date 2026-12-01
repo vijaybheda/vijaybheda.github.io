@@ -60,7 +60,7 @@ export function About() {
       <Reveal>
         <p className="font-mono text-[11px] tracking-widest text-neutral-500">01 // WHO I AM</p>
       </Reveal>
-      <p className="mt-2 font-mono text-[11px] tracking-widest text-emerald-600 dark:text-[#c5ff00]">
+      <p className="mt-2 font-mono text-[11px] tracking-widest text-emerald-600 dark:text-[#B5FF66]">
         [ STATUS: OPEN TO SENIOR MOBILE ENGINEERING ROLES ]
       </p>
       <p className="mt-4 font-mono text-xs tracking-wide opacity-70">
@@ -70,7 +70,7 @@ export function About() {
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.4fr_0.8fr]">
         <div>
           <Reveal as="h2" delay={0.05} className="font-display text-4xl tracking-tight sm:text-5xl">
-            About <span className={isDark ? 'text-[#c5ff00]' : 'text-emerald-600'}>Vijay.</span>
+            About <span className={isDark ? 'text-[#B5FF66]' : 'text-emerald-600'}>Vijay.</span>
           </Reveal>
           <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-black/80 px-3 py-1 font-mono text-[10px] text-white dark:bg-white/10">
             <span className="h-2 w-2 rounded-full bg-emerald-400" /> ONLINE // ACTIVE
@@ -101,7 +101,7 @@ export function About() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => sound.playClick()}
-              className="hover-lift items-center gap-2 rounded-full border border-[#c5ff00] bg-[#c5ff00] px-5 py-2 font-mono text-xs font-bold text-black shadow-[0_0_18px_rgba(197,255,0,0.25)]"
+              className="hover-lift items-center gap-2 rounded-full border border-[#B5FF66] bg-[#B5FF66] px-5 py-2 font-mono text-xs font-bold text-black shadow-[0_0_18px_rgba(181,255,102,0.25)]"
             >
               <FileText className="h-3.5 w-3.5" />
               PDF CV
