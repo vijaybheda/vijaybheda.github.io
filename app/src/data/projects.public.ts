@@ -5,8 +5,11 @@ export type Project = {
   heading: string
   body: string
   tech: string[]
+  engineering?: string[]
   image?: string
+  images?: string[]
   imageCaption?: string
+  featured?: boolean
 }
 
 export const PROJECTS: Project[] = [
@@ -16,7 +19,9 @@ export const PROJECTS: Project[] = [
     kicker: '01 / MEDIA · 100K+ DAU',
     heading: 'Market & financial news',
     body: 'Architected BLoC and Repository layers for real-time market feeds, built a custom WebView article reader for charts and tables, and shipped subscription-aware UI across premium, registered and guest tiers. Cut load time by 30% at 100k+ DAU.',
-    tech: ['Flutter', 'BLoC', 'Repository', 'WebView', 'CI/CD'],
+    tech: ['Flutter', 'BLoC', 'Repository', 'WebView', 'CI/CD', 'Subscription gating'],
+    engineering: ['30% faster cold start', 'Custom WebView reader for charts', 'Premium / guest tier UI', 'Repository layer under 100k+ DAU'],
+    featured: true,
     image: '/projects/news-feed.svg',
     imageCaption: 'Feed · reader · subscriptions',
   },
@@ -26,7 +31,9 @@ export const PROJECTS: Project[] = [
     kicker: '02 / FUNDRAISING · $87M+ RAISED · 50K+ DAILY USERS',
     heading: 'Fundraising platform',
     body: 'Built the cross-platform Flutter app from scratch for schools, sports teams and nonprofits — multi-team campaigns, Stripe checkout, Google Maps, real-time leaderboards, and AI-assisted donor engagement across 9,000+ groups.',
-    tech: ['Flutter', 'Stripe', 'Maps', 'Real-time sync', 'AI analytics'],
+    tech: ['Flutter', 'Stripe', 'Maps', 'Real-time sync', 'AI analytics', 'Leaderboards'],
+    engineering: ['Stripe checkout flows', 'Real-time campaign sync', '9,000+ group scale', 'AI-assisted donor insights'],
+    featured: true,
     image: '/projects/fundraise.svg',
     imageCaption: 'Campaigns · leaderboards · checkout',
   },
@@ -36,7 +43,9 @@ export const PROJECTS: Project[] = [
     kicker: '03 / AUTOMOTIVE · 3 WHITE-LABEL APPS · 99.5% SOCKET UPTIME',
     heading: 'Emergency dispatch apps',
     body: 'One Flutter codebase shipping three white-label roadside apps with brand theming and per-brand CI/CD. Real-time socket dispatch between motorists, consultants and recovery vehicles — cutting cross-brand maintenance by 66%.',
-    tech: ['Flutter', 'WebSockets', 'Multi-flavour', 'GPS', 'CI/CD'],
+    tech: ['Flutter', 'WebSockets', 'Multi-flavour', 'GPS', 'CI/CD', 'White-label'],
+    engineering: ['99.5% socket uptime', 'One codebase → three brands', 'Per-brand CI/CD', '66% less cross-brand maintenance'],
+    featured: true,
     image: '/projects/dispatch.svg',
     imageCaption: 'SOS · live tracking · flavours',
   },
@@ -46,7 +55,9 @@ export const PROJECTS: Project[] = [
     kicker: '04 / COMPLIANCE · 36,000+ NETWORK COMPANIES',
     heading: 'Compliance field apps',
     body: 'Offline/online SQLite sync for warehouse and inspection workflows, custom payload compression (+40% transfer efficiency), and phone plus industrial-tablet layouts covering HACCP, photo evidence and recall alerting.',
-    tech: ['Flutter', 'SQLite', 'Offline sync', 'Compression', 'REST'],
+    tech: ['Flutter', 'SQLite', 'Offline sync', 'Compression', 'REST', 'Tablet layouts'],
+    engineering: ['40% payload compression gain', 'Offline warehouse sync', 'HACCP evidence capture', '36k+ company network scale'],
+    featured: true,
   },
   {
     id: 'plates',
@@ -54,7 +65,9 @@ export const PROJECTS: Project[] = [
     kicker: '05 / AUTOMOTIVE HARDWARE · BLE IOT',
     heading: 'BLE fleet hardware app',
     body: 'Mobile interfaces for consumers and fleet managers against custom BLE digital licence plates — secure pairing, plate theming, registration status, and real-time fleet telemetry with stolen-vehicle alerts.',
-    tech: ['Flutter', 'BLE', 'IoT pairing', 'Fleet APIs', 'State mgmt'],
+    tech: ['Flutter', 'BLE', 'GATT', 'Fleet APIs', 'State mgmt', 'Secure pairing'],
+    engineering: ['BLE GATT provisioning', 'Fleet theming CMS', 'Stolen-vehicle alert path', 'Consumer + fleet roles'],
+    featured: true,
     image: '/projects/iot.svg',
     imageCaption: 'Pairing · theming · fleet CMS',
   },
@@ -64,7 +77,14 @@ export const PROJECTS: Project[] = [
     kicker: '06 / SMART-HOME IOT · MULTI-PROPERTY',
     heading: 'Environmental sensor app',
     body: 'Android and iOS app built from the ground up for humidity, wall-moisture and temperature monitoring — BLE/Wi-Fi provisioning, live charts, historical analytics, and iterative production releases.',
-    tech: ['Flutter', 'BLE', 'Wi-Fi provisioning', 'Charts', 'Push'],
+    tech: ['Flutter', 'BLE', 'IoT cloud SDK', 'MethodChannel', 'Wi-Fi provisioning', 'Charts'],
+    engineering: [
+      'IoT cloud SDK integration',
+      'BLE device provisioning & sync',
+      'Custom Flutter plugin via MethodChannel',
+      'Platform hardware QA on physical devices',
+    ],
+    featured: true,
     image: '/projects/iot.svg',
     imageCaption: 'Sensors · charts · multi-site',
   },
@@ -74,7 +94,9 @@ export const PROJECTS: Project[] = [
     kicker: '07 / HARDWARE · CORENFC',
     heading: 'NFC tag toolkit',
     body: 'Bridged Flutter to Apple CoreNFC for read/write sessions with NDEF encoders for URL, vCard, Wi-Fi, SMS and plain text — plus tag inspection, clone mode and scan history.',
-    tech: ['Flutter', 'Swift', 'CoreNFC', 'NDEF', 'MethodChannel'],
+    tech: ['Flutter', 'Swift', 'CoreNFC', 'NDEF', 'MethodChannel', 'Tag clone'],
+    engineering: ['CoreNFC read/write sessions', 'NDEF encoders (URL, vCard, Wi-Fi)', 'Swift bridge with copy mode', 'Scan history & tag inspection'],
+    featured: true,
     image: '/projects/nfc.svg',
     imageCaption: 'Scan · write · clone',
   },
@@ -84,7 +106,9 @@ export const PROJECTS: Project[] = [
     kicker: '08 / HEALTHCARE · AI INSIGHTS',
     heading: 'Maternal health assistant',
     body: 'Scoped and built a Flutter companion for postnatal care — AI-driven health insights, secure data handling, and a product flow designed for non-technical caregivers.',
-    tech: ['Flutter', 'REST', 'Auth', 'MVVM', 'AI APIs'],
+    tech: ['Flutter', 'REST', 'Auth', 'MVVM', 'Health insights'],
+    engineering: ['HIPAA-aware data handling patterns', 'AI insight surfacing for caregivers', 'Secure auth flows'],
+    featured: true,
   },
   {
     id: 'property',
@@ -92,7 +116,9 @@ export const PROJECTS: Project[] = [
     kicker: '09 / FINTECH · STORED VALUE',
     heading: 'Property FinTech wallet',
     body: 'End-to-end Flutter app for payments against property-linked stored value, portfolio views, transaction history, and secure authentication flows.',
-    tech: ['Flutter', 'Payments', 'REST', 'State mgmt', 'Security'],
+    tech: ['Flutter', 'Payments', 'REST', 'State mgmt', 'Wallet UX'],
+    engineering: ['Stored-value payment rails', 'Portfolio transaction history', 'Secure session handling'],
+    featured: true,
   },
   {
     id: 'onsite',
@@ -100,7 +126,9 @@ export const PROJECTS: Project[] = [
     kicker: '10 / MARKETPLACE · BOOKING',
     heading: 'Service marketplace',
     body: 'Built for on-demand booking and provider coordination — maps, scheduling, ratings, and push-driven status updates across Android and iOS.',
-    tech: ['Flutter', 'Maps', 'Booking', 'Firebase', 'Push'],
+    tech: ['Flutter', 'Maps', 'Booking', 'Firebase', 'Push', 'Ratings'],
+    engineering: ['Provider dispatch flows', 'Map-backed scheduling', 'Push status pipeline'],
+    featured: true,
   },
   {
     id: 'childcare',
@@ -108,7 +136,9 @@ export const PROJECTS: Project[] = [
     kicker: '11 / ED-TECH · ATTENDANCE & LEARNING',
     heading: 'Early-years platform',
     body: 'Parent, educator and admin surfaces in one codebase — attendance, learning journals, billing hooks and role-based dashboards.',
-    tech: ['Flutter', 'Multi-role', 'REST', 'BLoC', 'Media'],
+    tech: ['Flutter', 'Multi-role', 'REST', 'BLoC', 'Media', 'Billing hooks'],
+    engineering: ['Parent / educator / admin RBAC', 'Attendance & journal media', 'Billing integration surfaces'],
+    featured: true,
   },
   {
     id: 'identity',
@@ -116,10 +146,13 @@ export const PROJECTS: Project[] = [
     kicker: '12 / ENTERPRISE · THERMAL PRINT',
     heading: 'Badge printing kiosk app',
     body: 'Flutter UI driving industrial thermal printers over MethodChannel — template layouts, batch printing, and integration with access-control hardware.',
-    tech: ['Flutter', 'Printing', 'MethodChannel', 'Bluetooth', 'Templates'],
+    tech: ['Flutter', 'Thermal print', 'MethodChannel', 'Bluetooth', 'Batch jobs'],
+    engineering: ['Industrial printer MethodChannel', 'Template batch printing', 'Access-control hardware hooks'],
+    featured: true,
   },
   {
     id: 'transit',
+    featured: false,
     title: 'Enterprise transit operations',
     kicker: '13 / TRANSPORT · GPS TRACKING',
     heading: 'Fleet GPS companion',

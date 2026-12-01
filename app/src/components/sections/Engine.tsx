@@ -115,7 +115,7 @@ export function Engine() {
               transition={{ duration: 0.4, ease: easeOut }}
             >
               <p className="font-mono text-[10px] tracking-widest opacity-60">{panel.kicker}</p>
-              <h3 className="mt-3 text-2xl font-bold">{panel.title}</h3>
+              <h3 className="text-card-title mt-3 text-2xl">{panel.title}</h3>
               <p className={`mt-4 max-w-2xl leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>{panel.body}</p>
               <ul className="mt-8 grid gap-4 sm:grid-cols-2">
                 {panel.features.map(([title, sub]) => (

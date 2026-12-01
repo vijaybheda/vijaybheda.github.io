@@ -75,8 +75,8 @@ export function About() {
           <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-black/80 px-3 py-1 font-mono text-[10px] text-white dark:bg-white/10">
             <span className="h-2 w-2 rounded-full bg-emerald-400" /> ONLINE // ACTIVE
           </p>
-          <h3 className="mt-8 max-w-xl text-2xl font-bold leading-snug sm:text-3xl">
-            WHERE FLUTTER ARCHITECTURE MEETS HARDWARE THAT HAS NO SDK.
+          <h3 className="text-card-title mt-8 max-w-xl text-2xl sm:text-3xl">
+            Where Flutter architecture meets hardware that has no SDK.
           </h3>
           <p className={`mt-5 max-w-2xl leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
             Senior mobile engineer with 7+ years and 35+ shipped production applications across media, fundraising,
@@ -148,12 +148,6 @@ export function About() {
         </div>
       </div>
 
-      <style>{`
-        @keyframes marquee {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-      `}</style>
     </section>
   )
 }

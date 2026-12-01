@@ -1,105 +1,236 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useState } from 'react'
-import { PROJECTS } from '../../data/projects'
-import { sound } from '../../lib/sound'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  FEATURED_COUNT,
+  FEATURED_PROJECTS,
+  MORE_PROJECTS,
+  projectImages,
+} from '../../data/projects'
+import { useLenisScroll } from '../../lib/lenis'
 import { easeOut } from '../../lib/motion'
+import { sound } from '../../lib/sound'
 import { useTheme } from '../../lib/theme'
-import { PhoneMockup } from '../PhoneMockup'
-import { Reveal } from '../motion/Reveal'
+import { MarqueeBand } from '../motion/MarqueeBand'
+import { PhoneFrame } from '../projects/PhoneFrame'
+import { ScreenshotCarousel } from '../projects/ScreenshotCarousel'
+import { ScrollIndicator } from '../projects/ScrollIndicator'
+import { SectionKicker } from '../typography/SectionKicker'
+import { SectionTitle } from '../typography/SectionTitle'
+
+const RELEASE_VH = 0.35
+const RUNWAY_VH = FEATURED_COUNT + RELEASE_VH
 
 export function Projects() {
   const { isDark } = useTheme()
-  const reduced = useReducedMotion()
-  const [active, setActive] = useState(0)
-  const project = PROJECTS[active]
+  const reduced = useReducedMotion() ?? false
+  const { scrollTo } = useLenisScroll()
+  const runwayRef = useRef<HTMLDivElement>(null)
+  const [manualIndex, setManualIndex] = useState(0)
+
+  const { scrollYProgress } = useScroll({
+    target: runwayRef,
+    offset: ['start start', 'end end'],
+  })
+
+  const scrollIndex = useTransform(scrollYProgress, (p) => {
+    const steps = FEATURED_COUNT
+    const idx = Math.floor(p * steps)
+    return Math.min(Math.max(idx, 0), steps - 1)
+  })
+
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  useEffect(() => {
+    if (reduced) return
+    return scrollIndex.on('change', (v) => setActiveIndex(v))
+  }, [scrollIndex, reduced])
+
+  const scrollToProject = useCallback(
+    (index: number) => {
+      sound.playClick()
+      if (reduced) {
+        setManualIndex(index)
+        setActiveIndex(index)
+        return
+      }
+      const el = runwayRef.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const start = window.scrollY + rect.top
+      const segment = (el.offsetHeight - window.innerHeight) / FEATURED_COUNT
+      scrollTo(start + segment * index + 1, { duration: 0.9 })
+    },
+    [reduced, scrollTo],
+  )
+
+  const displayIndex = reduced ? manualIndex : activeIndex
+  const displayProject = FEATURED_PROJECTS[displayIndex] ?? FEATURED_PROJECTS[0]
+  const displayImages = useMemo(() => projectImages(displayProject), [displayProject])
+
+  if (reduced) {
+    return (
+      <ProjectsReduced
+        isDark={isDark}
+        activeIndex={manualIndex}
+        onSelect={setManualIndex}
+        displayProject={displayProject}
+        displayImages={displayImages}
+      />
+    )
+  }
 
   return (
-    <section id="projects" className={`border-t px-6 py-24 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="font-mono text-[11px] tracking-widest text-neutral-500">SELECTED BUILDS · 35+ SHIPPED APPS</p>
-          <Reveal as="h2" delay={0.05} className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">
-            Featured work.
-          </Reveal>
-          <p className={`mt-3 max-w-xl text-sm ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
-            Client work described by sector and outcome. Product brand names and store links stay private under NDA.
-          </p>
-        </div>
-        <p className="font-mono text-[11px] tracking-widest opacity-60">
-          {String(active + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')} · CLICK TO SWITCH
-        </p>
-      </div>
+    <section id="projects" className={`border-t ${isDark ? 'border-white/10' : 'border-black/10'}`}>
+      <motion.div ref={runwayRef} style={{ height: `${RUNWAY_VH * 100}svh` }} className="relative">
+        <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-6 pt-24 pb-10 sm:px-10">
+          <MarqueeBand className="pointer-events-none absolute left-0 right-0 top-20 opacity-30" speed={40}>
+            <span className="mx-4">FLUTTER · BLE · NFC · METHODCHANNEL · CI/CD · SOCKETS · </span>
+          </MarqueeBand>
 
-      <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_1.15fr]">
-        <div className="flex max-h-[560px] flex-col gap-2 overflow-y-auto pr-1">
-          {PROJECTS.map((item, index) => {
-            const on = index === active
-            return (
-              <motion.button
-                key={item.id}
-                type="button"
-                onMouseEnter={() => sound.playHover()}
-                onClick={() => {
-                  sound.playClick()
-                  setActive(index)
-                }}
-                whileHover={reduced || on ? undefined : { x: 8 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 28 }}
-                className={`hover-row rounded-xl border px-4 py-4 text-left ${
-                  on
-                    ? 'border-[#c5ff00] bg-white text-black'
-                    : isDark
-                      ? 'border-white/10 bg-white/5 text-neutral-300 hover:border-white/25'
-                      : 'border-black/10 bg-white/70 text-neutral-700 hover:border-black/25'
-                }`}
+          <motion.div
+            className={`pointer-events-none absolute inset-x-0 bottom-0 z-0 h-1 origin-left ${isDark ? 'bg-[#c5ff00]/40' : 'bg-emerald-600/30'}`}
+            style={{ scaleX: scrollYProgress }}
+          />
+
+          <div className="relative z-10 flex shrink-0 flex-wrap items-end justify-between gap-4">
+            <div>
+              <SectionKicker>Selected builds · 35+ shipped apps</SectionKicker>
+              <SectionTitle className="mt-4 text-4xl sm:text-5xl">Featured work.</SectionTitle>
+              <p className={`text-body mt-3 max-w-xl ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+                Scroll to move through twelve builds. Client work stays sector-only under NDA.
+              </p>
+            </div>
+            <p className="font-mono text-[11px] tracking-widest opacity-60">
+              {String(displayIndex + 1).padStart(2, '0')} / {String(FEATURED_COUNT).padStart(2, '0')} · SCROLL
+            </p>
+          </div>
+
+          <div className="relative z-10 mt-8 min-h-0 flex-1">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={displayProject.id}
+                initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
+                transition={{ duration: 0.45, ease: easeOut }}
+                className="grid h-full gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center"
               >
-                <span className="font-mono text-[10px] opacity-50">{String(index + 1).padStart(2, '0')}</span>
-                <span className="hover-row-title mt-1 block text-sm font-semibold">{item.title}</span>
-              </motion.button>
-            )
-          })}
-        </div>
+                <PhoneFrame isDark={isDark}>
+                  <ScreenshotCarousel
+                    images={displayImages}
+                    alt={displayProject.heading}
+                    caption={displayProject.imageCaption}
+                    isDark={isDark}
+                  />
+                </PhoneFrame>
 
-        <article
-          className={`grid gap-8 rounded-2xl border p-6 sm:grid-cols-[0.85fr_1.15fr] sm:p-8 ${isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/10 bg-white/80'}`}
-        >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={project.id}
-              initial={reduced ? false : { opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={reduced ? undefined : { opacity: 0, x: -16 }}
-              transition={{ duration: 0.45, ease: easeOut }}
-              className="contents"
-            >
-              <PhoneMockup
-                src={project.image}
-                alt={project.heading}
-                caption={project.imageCaption}
-                isDark={isDark}
-              />
-              <div>
-                <p className="font-mono text-[10px] tracking-widest opacity-60">{project.kicker}</p>
-                <h3 className="mt-3 font-display text-3xl tracking-tight">{project.heading}</h3>
-                <p className={`mt-4 leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>{project.body}</p>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {project.tech.map((t) => (
-                    <li
-                      key={t}
-                      className={`rounded-full px-3 py-1 font-mono text-[10px] ${isDark ? 'bg-white/10' : 'bg-black/5'}`}
-                    >
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-8 font-mono text-[10px] tracking-widest opacity-40">
-                  NDA · STORE LISTINGS NOT SHOWN
-                </p>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </article>
-      </div>
+                <motion.div
+                  initial={false}
+                  className={`rounded-2xl border p-6 sm:p-8 ${isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/10 bg-white/80'}`}
+                >
+                  <p className="text-kicker !text-[10px] !normal-case">{displayProject.kicker}</p>
+                  <h3 className="text-card-title mt-3 text-3xl">{displayProject.heading}</h3>
+                  <p className={`text-body mt-4 ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
+                    {displayProject.body}
+                  </p>
+                  {displayProject.engineering && displayProject.engineering.length > 0 && (
+                    <ul className="mt-5 space-y-2 border-l-2 border-[#c5ff00]/60 pl-4">
+                      {displayProject.engineering.map((line) => (
+                        <li key={line} className={`text-body text-sm ${isDark ? 'text-neutral-300' : 'text-neutral-600'}`}>
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {displayProject.tech.map((t) => (
+                      <li
+                        key={t}
+                        className={`rounded-full px-3 py-1 font-mono text-[10px] ${isDark ? 'bg-white/10' : 'bg-black/5'}`}
+                      >
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div className="relative z-10 mt-6 shrink-0">
+            <ScrollIndicator
+              count={FEATURED_COUNT}
+              active={displayIndex}
+              onSelect={scrollToProject}
+              isDark={isDark}
+            />
+          </div>
+        </div>
+      </motion.div>
+
+      <MoreProjectsIndex isDark={isDark} onPick={(id) => MORE_PROJECTS.findIndex((p) => p.id === id)} />
     </section>
+  )
+}
+
+function ProjectsReduced({
+  isDark,
+  activeIndex,
+  onSelect,
+  displayProject,
+  displayImages,
+}: {
+  isDark: boolean
+  activeIndex: number
+  onSelect: (i: number) => void
+  displayProject: (typeof FEATURED_PROJECTS)[0]
+  displayImages: string[]
+}) {
+  return (
+    <section id="projects" className={`border-t px-6 py-24 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
+      <SectionKicker>Selected builds</SectionKicker>
+      <SectionTitle className="mt-4 text-4xl sm:text-5xl">Featured work.</SectionTitle>
+      <div className="mt-6">
+        <ScrollIndicator count={FEATURED_COUNT} active={activeIndex} onSelect={onSelect} isDark={isDark} />
+      </div>
+      <div className="mt-10 grid gap-8 lg:grid-cols-2">
+        <ScreenshotCarousel images={displayImages} alt={displayProject.heading} isDark={isDark} />
+        <motion.div className={`rounded-2xl border p-6 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
+          <h3 className="text-card-title">{displayProject.heading}</h3>
+          <p className="text-body mt-3">{displayProject.body}</p>
+        </motion.div>
+      </div>
+      <MoreProjectsIndex isDark={isDark} />
+    </section>
+  )
+}
+
+function MoreProjectsIndex({ isDark, onPick }: { isDark: boolean; onPick?: (id: string) => void }) {
+  if (MORE_PROJECTS.length === 0) return null
+  return (
+    <div className={`border-t px-6 py-16 sm:px-10 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
+      <SectionKicker>More builds</SectionKicker>
+      <SectionTitle className="mt-3 text-2xl sm:text-3xl">Also shipped.</SectionTitle>
+      <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {MORE_PROJECTS.map((item) => (
+          <li key={item.id}>
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick()
+                onPick?.(item.id)
+              }}
+              className={`hover-lift w-full rounded-xl border p-4 text-left ${isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/10 bg-white/70'}`}
+            >
+              <span className="font-mono text-[10px] opacity-50">{item.kicker.split('·')[0]}</span>
+              <span className="text-card-title mt-1 block text-base">{item.title}</span>
+              <span className="text-body mt-1 block text-xs opacity-70">
+                {item.tech.slice(0, 4).join(' · ')}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

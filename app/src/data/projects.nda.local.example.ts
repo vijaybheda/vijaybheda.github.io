@@ -6,17 +6,20 @@ export type NdaProjectEntry = {
   /** Must match id in projects.public.ts */
   id: string
   realName: string
+  playUrl?: string
+  appStoreUrl?: string
   href?: string
   linkLabel?: string
   notes?: string
+  researchNotes?: string
 }
 
 export const NDA_PROJECT_MAP: NdaProjectEntry[] = [
   {
-    id: 'news',
-    realName: 'Example — News App',
-    href: 'https://example.com',
-    linkLabel: 'STORE',
-    notes: 'Replace with your private mapping',
+    id: 'sensors',
+    realName: 'Example — Smart sensor app',
+    playUrl: 'https://play.google.com/store/apps/details?id=example',
+    appStoreUrl: 'https://apps.apple.com/app/example/id000',
+    researchNotes: 'BLE, Tuya SDK, MethodChannel plugin — use for engineering[] only, not public copy',
   },
 ]
